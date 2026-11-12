@@ -76,3 +76,21 @@ Não entendi o que você quer dizer com "via". Pode me dizer se é uma passagem,
 Não entendi o que deveria parar. Você quer dizer um processo, o assistente de voz, uma sessão do Claude Code, ou o próprio computador (WSL) que continua ligado sem necessidade?
 
 Me diga o nome do processo ou o comando que você rodou, e eu verifico o que está rodando e por que não para.
+
+## [2026-11-12 16:40] organizacao | Fase 1 B: grava conhecimento do épico Traycer (cache, Headroom, roteamento, second brain) em 9 notas novas e 2 enriquecidas
+
+Notas criadas:
+- [[Custo de Cache ao Trocar de Modelo - Política do Jev]]
+- [[Traycer, claude -p ou Claude Code - Regra de Uso]]
+- [[Headroom Preserva o Prefixo do Cache e Comprime Só o Turno Recente]]
+- [[Traycer Remove Variáveis AGY_ACP_ Antes de Iniciar o Processo]]
+- [[Hook de Projeto Não Carrega nos Chats do Traycer - Só o Hook Global]]
+- [[Second Brain - Ondas de Performance, FinOps e Triagem Noturna]]
+- [[Medição de Tokens do Setup - Baseline Estático e Contexto Longo]]
+- [[Roteamento de Modelo por Tipo de Tarefa - O Guia do Traycer é o Roteador]]
+- [[Notas Perenes Só se Acrescentam - Conflito Vira Callout]]
+- MOC novo: [[Orquestração de Agentes e Custo de Tokens]]
+
+Notas enriquecidas (seção Atualização):
+- [[Local Primeiro no Traycer - Roteamento de Agentes para llama.cpp com Escalonamento]]
+- [[Medir baseline de contexto pelos transcripts do Claude Code]]

@@ -37,3 +37,14 @@ Decisão do usuário (2026-10-28): a inferência local dos agentes do Traycer ro
 - [[opencode com Modelo Local Único Residente em GPU de 8 GB]]
 - [[CCR - Gateway Local de Modelos para Agentes de Código]]
 - [[MoE em GPU de 8 GB - Offload de Experts com llama.cpp]]
+
+### [2026-11-12] Atualização
+
+O roteador Jev usa um modelo local diferente do desta nota. A decisão do usuário em 2026-11-12 mapeia `local` para `opencode` com `llamacpp:coder7b`, esforço `None`. Esta nota cita `gpt-oss-20b` (decisão de 2026-10-28).
+
+- Só os tipos `broad_search`, `mechanical` e `general` vão para `local`. O resto volta ao Claude.
+- Se o `/health` do llama-server falhar, o fallback vai para o Claude.
+- O artifact de status registra `agent configure` real e llama-server real exercitados, na porta 8080. O llama-server segue ligado num shell do Traycer. Veja o risco do shell privado acima.
+- O mapa de harness do Jev inclui `local`. A versão antiga do `jev-route-impl` não o incluía e perdeu a validade.
+
+Fonte: artifact "Status: roteador Jev no Traycer (2026-11-12)". Detalhe em [[Roteamento de Modelo por Tipo de Tarefa - O Guia do Traycer é o Roteador]].

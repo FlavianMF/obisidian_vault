@@ -31,3 +31,9 @@ A razão para essa medida é que a conversa é codificada em JSON, com uma médi
 
 ## Conexões
 - [[Design de Interface com Agente]]
+
+### [2026-11-12] Atualização
+
+A medição por esse método, de 2026-10-06 a 2026-11-04 (210 sessões), deu mediana de 87.174 tokens na primeira chamada com Traycer e 52.179 sem. O baseline estático responde por 47% da leitura de cache. Os números e as ações priorizadas estão em [[Medição de Tokens do Setup - Baseline Estático e Contexto Longo]].
+
+Fonte: artifact "Tokenizadores e economia de tokens no setup" (2026-11-04).
