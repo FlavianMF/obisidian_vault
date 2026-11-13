@@ -1,7 +1,7 @@
 ---
 title: "Regra de estado com CASE por tipo: teste os dois sentidos de cada ramo"
 type: permanent
-created: 2026-11-10T14:32:36
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [account_state_of, needs_reaccept, privacidade, suíte, laço]
 source_inbox: "627c9cd0-regra-de-estado-com-case-por-tipo-teste-os-dois-sentidos-de.md"

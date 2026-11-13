@@ -1,7 +1,7 @@
 ---
 title: "CLI traycer: mensagem que começa com --- vira flag"
 type: permanent
-created: 2026-11-10T14:57:08
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [cli, traycer, flags, frontmatter]
 source_inbox: "5c48891b-cli-traycer-mensagem-que-comeca-com-vira-flag.md"

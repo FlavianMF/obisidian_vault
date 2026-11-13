@@ -1,7 +1,7 @@
 ---
 title: "document.fonts.check devolve true sem face"
 type: permanent
-created: 2026-11-10T15:00:33
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [javascript, fonts, web]
 source_inbox: "03aef56f-document-fonts-check-devolve-true-sem-face.md"

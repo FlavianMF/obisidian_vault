@@ -1,7 +1,7 @@
 ---
 title: "Bash run_in_background com & interno notifica completed na hora"
 type: permanent
-created: 2026-11-10T14:59:26
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [bash, background, run_in_background, notification]
 source_inbox: "7e806b71-bash-run-in-background-com-interno-notifica-completed-na-hor.md"

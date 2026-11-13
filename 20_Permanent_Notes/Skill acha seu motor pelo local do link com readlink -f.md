@@ -1,7 +1,7 @@
 ---
 title: "Skill acha seu motor pelo local do link com readlink -f"
 type: permanent
-created: 2026-11-10T14:43:25
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [skill, symlink, readlink, zsh]
 source_inbox: "601057fd-skill-acha-seu-motor-pelo-local-do-link-com-readlink-f.md"

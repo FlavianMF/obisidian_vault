@@ -1,7 +1,7 @@
 ---
 title: "Script Python de edição converte CRLF em LF"
 type: permanent
-created: 2026-11-10T14:07:27
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [python, script, git, diff, ipod_uart_simulator]
 source_inbox: "747014d2-script-python-de-edicao-converte-crlf-em-lf.md"

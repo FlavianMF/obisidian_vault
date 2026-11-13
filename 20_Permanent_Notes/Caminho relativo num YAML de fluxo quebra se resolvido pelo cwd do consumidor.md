@@ -1,7 +1,7 @@
 ---
 title: "Caminho relativo num YAML de fluxo quebra se resolvido pelo cwd do consumidor"
 type: permanent
-created: 2026-11-10T14:52:25
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [yaml, fluxo, caminho-relativo, cwd]
 source_inbox: "497061cc-caminho-relativo-num-yaml-de-fluxo-quebra-se-resolvido-pelo.md"

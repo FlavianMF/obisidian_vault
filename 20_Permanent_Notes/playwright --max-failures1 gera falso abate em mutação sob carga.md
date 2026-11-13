@@ -1,7 +1,7 @@
 ---
 title: "playwright --max-failures=1 gera falso abate em mutação sob carga"
 type: permanent
-created: 2026-11-10T14:59:38
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [mutation testing, playwright, C2, CPU saturation]
 source_inbox: "19ac5ec3-playwright-max-failures-1-gera-falso-abate-em-mutacao-sob-ca.md"

@@ -1,7 +1,7 @@
 ---
 title: "Ticket breakdown: repetir regras globais em cada ticket"
 type: permanent
-created: 2026-11-10T14:08:28
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [ticket, regras globais, autossuficiência]
 source_inbox: "d7cdbb71-ticket-breakdown-repetir-regras-globais-em-cada-ticket.md"

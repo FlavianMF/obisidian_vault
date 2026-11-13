@@ -1,7 +1,7 @@
 ---
 title: "Verificar claim de doc com CLI read-only marca observed"
 type: permanent
-created: 2026-11-10T14:35:52
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [traycer, capability-study, verification]
 source_inbox: "30cdbdfb-verificar-claim-de-doc-com-cli-read-only-marca-observed.md"

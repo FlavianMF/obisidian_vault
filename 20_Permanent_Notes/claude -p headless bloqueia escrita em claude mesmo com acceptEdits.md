@@ -1,7 +1,7 @@
 ---
 title: "claude -p headless bloqueia escrita em .claude/ mesmo com acceptEdits"
 type: permanent
-created: 2026-11-10T14:05:40
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [claude, headless, fluxos, permissões]
 source_inbox: "b3021e89-claude-p-headless-bloqueia-escrita-em-claude-mesmo-com-accep.md"

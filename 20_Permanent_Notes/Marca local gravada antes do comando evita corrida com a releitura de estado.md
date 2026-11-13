@@ -1,7 +1,7 @@
 ---
 title: "Marca local gravada antes do comando evita corrida com a releitura de estado"
 type: permanent
-created: 2026-11-10T14:32:40
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [second-brain, triagem-noturna, pattern, feat-prd2-3-onboarding]
 source_inbox: "dc522f1c-marca-local-gravada-antes-do-comando-evita-corrida-com-a-rel.md"

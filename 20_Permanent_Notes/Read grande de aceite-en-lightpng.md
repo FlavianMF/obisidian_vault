@@ -1,7 +1,7 @@
 ---
 title: "Read grande de aceite-en-light.png"
 type: permanent
-created: 2026-11-10T14:32:30
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [second-brain, triagem-noturna, pattern, feat-prd2-3-onboarding]
 source_inbox: "f6f0459e-read-grande-de-aceite-en-light-png.md"

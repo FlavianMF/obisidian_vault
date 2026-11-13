@@ -1,7 +1,7 @@
 ---
 title: "JetBrains Mono troca <- por seta em deck"
 type: permanent
-created: 2026-11-10T14:58:43
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [code, font, timezone]
 source_inbox: "0fe86e63-jetbrains-mono-troca-por-seta-em-deck.md"

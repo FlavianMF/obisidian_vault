@@ -1,7 +1,7 @@
 ---
 title: "Deck por passos: seek no voltar, transição só no avançar"
 type: permanent
-created: 2026-11-10T14:32:55
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [flv, presentation, transitions]
 source_inbox: "959a9785-deck-por-passos-seek-no-voltar-transicao-so-no-avancar.md"

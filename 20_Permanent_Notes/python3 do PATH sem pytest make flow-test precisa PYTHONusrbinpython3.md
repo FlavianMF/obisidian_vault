@@ -1,7 +1,7 @@
 ---
 title: "python3 do PATH sem pytest: make flow-test precisa PYTHON=/usr/bin/python3"
 type: permanent
-created: 2026-11-10T14:44:57
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [python, pytest, makefile, harness2]
 source_inbox: "8d0c81fb-python3-do-path-sem-pytest-make-flow-test-precisa-python-usr.md"

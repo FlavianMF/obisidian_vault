@@ -1,7 +1,7 @@
 ---
 title: "agents/skills/ é ignorado pelo .gitignore (skills/)"
 type: permanent
-created: 2026-11-10T14:08:10
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [git, agent, skills]
 source_inbox: "3ee2f82f-agents-skills-e-ignorado-pelo-gitignore-skills.md"

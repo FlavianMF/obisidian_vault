@@ -1,7 +1,7 @@
 ---
 title: "Mutação estreita vence autoteste de regra inteira"
 type: permanent
-created: 2026-11-10T14:32:25
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [mutação, autoteste, regra, deck-engine]
 source_inbox: "978bcb80-mutacao-estreita-vence-autoteste-de-regra-inteira.md"

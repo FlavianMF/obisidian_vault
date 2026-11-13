@@ -1,7 +1,7 @@
 ---
 title: "Medir custo de settings com claude -p --settings e usage JSON"
 type: permanent
-created: 2026-11-10T14:33:25
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [claude, settings, performance, usage]
 source_inbox: "fe334fed-medir-custo-de-settings-com-claude-p-settings-e-usage-json.md"

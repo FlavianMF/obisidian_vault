@@ -1,7 +1,7 @@
 ---
 title: "BASH_MAX_OUTPUT_LENGTH salva a saída em arquivo, não trunca"
 type: permanent
-created: 2026-11-10T14:34:09
+created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [second-brain, triagem-noturna, pattern, artifacts]
 source_inbox: "31e3ff98-bash-max-output-length-salva-a-saida-em-arquivo-nao-trunca.md"
