@@ -460,6 +460,53 @@ projects:
                 self.assertEqual(res_list, 0)
                 self.assertIn('"slug": "meu_app"', out.getvalue())
 
+    def test_sb_projects_add_without_repo_defaults_to_local(self):
+        with TemporaryDirectory() as tmp_dir:
+            vault = make_vault(tmp_dir)
+            with patch("projects.sync_vault", return_value=True) as mock_sync:
+                res = sb.main(["projects", "add", "local_app", "--checkout", "~/local_app", "--branch", "main", "--harness", "codex", "--model", "o3", "--vault-path", str(vault)])
+                self.assertEqual(res, 0)
+                manifest = load_manifest(vault)
+                entry = next(p for p in manifest.projects if p["slug"] == "local_app")
+                self.assertEqual(entry["repo"], "local")
+                self.assertEqual(entry["branch"], "main")
+                self.assertEqual(entry["harness"], "codex")
+                self.assertEqual(entry["model"], "o3")
+                mock_sync.assert_called_once()
+
+    def test_sb_projects_update_status(self):
+        with TemporaryDirectory() as tmp_dir:
+            vault = make_vault(tmp_dir)
+            with patch("projects.sync_vault", return_value=True) as mock_sync:
+                res = sb.main(["projects", "update", "outlet_promo", "--status", "completed", "--vault-path", str(vault)])
+                self.assertEqual(res, 0)
+                note_text = (vault / "40_Projects/outlet_promo.md").read_text(encoding="utf-8")
+                self.assertIn("status: completed", note_text)
+                mock_sync.assert_called_once_with(
+                    vault, ["40_Projects/outlet_promo.md"],
+                    verdict="absorb", message="update project outlet_promo"
+                )
+
+    def test_validate_invalid_status_is_error(self):
+        with TemporaryDirectory() as tmp_dir:
+            vault = make_vault(tmp_dir)
+            (Path(vault) / "40_Projects/outlet_promo.md").write_text("""---
+title: Outlet Promo
+type: project
+tags: [app]
+created: 2026-10-01
+status: bogus
+prioridade: P1
+fase: spec
+proximo_passo: Proximo passo
+bloqueio: Nenhum
+---
+
+Descricao do projeto.
+""", encoding="utf-8")
+            issues = validate(Path(vault))
+            self.assertTrue(any(i.check == "frontmatter" and i.severity == "error" for i in issues))
+
     def test_sb_doctor_calls_projects_validate(self):
         import datetime as dt
         with TemporaryDirectory() as tmp_dir:

@@ -37,6 +37,7 @@ CPF_RE = re.compile(r"\b(?:\d{3}\.\d{3}\.\d{3}-\d{2}|\d{11})\b")
 CNPJ_RE = re.compile(r"\b(?:\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}|\d{14})\b")
 
 PROJECT_PRIORITIES = {"P1", "P2", "P3"}
+PROJECT_STATUSES = {"active", "superseded", "completed", "archived"}
 
 @dataclass
 class Manifest:
@@ -185,7 +186,9 @@ def validate(vault: Path) -> list[Issue]:
         data, _ = frontmatter.parse_frontmatter(fm_lines)
         
         status = data.get("status", "active")
-        if status != "active":
+        if status not in PROJECT_STATUSES:
+            issues.append(Issue("frontmatter", ERROR, note_rel, f"invalid status: `{status}`"))
+        elif status != "active":
             issues.append(Issue("status", WARN, note_rel, f"note has status `{status}`, not active"))
         
         prioridade = data.get("prioridade")
@@ -269,6 +272,7 @@ def cli_list(vault: Path, as_json: bool = False) -> int:
         items = [
             {
                 "slug": p.slug,
+                "note": p.note,
                 "title": p.title,
                 "status": p.status,
                 "fase": p.fase,
@@ -308,11 +312,26 @@ def cli_validate(vault: Path) -> int:
         sys.stdout.write(f"{i.severity} {i.check} {i.path}: {i.detail}\n")
     return 1 if any(i.severity == ERROR for i in issues) else 0
 
-def cli_add(vault: Path, slug: str, repo: str, checkout: str, branch: str = "master") -> int:
+def cli_add(
+    vault: Path,
+    slug: str,
+    repo: str = "local",
+    checkout: str = "",
+    branch: str = "master",
+    harness: str = "claude",
+    model: str = "sonnet",
+) -> int:
     try:
         import yaml
     except ImportError as exc:
         raise MissingDependency("PyYAML is required for projects add") from exc
+
+    if not slug or "/" in slug or "\\" in slug or slug in (".", ".."):
+        sys.stderr.write(f"sb projects add: invalid slug `{slug}`\n")
+        return 1
+    repo = (repo or "").strip() or "local"
+    harness = (harness or "").strip() or "claude"
+    model = (model or "").strip() or "sonnet"
 
     manifest_path = vault / "00_META/projects/manifest.yaml"
     manifest_raw = {}
@@ -355,8 +374,8 @@ bloqueio:
         "branch": branch,
         "setup": [],
         "test": "",
-        "harness": "claude",
-        "model": "sonnet",
+        "harness": harness,
+        "model": model,
         "effort": "high",
         "env": [],
     }
@@ -428,7 +447,15 @@ def cli_archive(vault: Path, slug: str) -> int:
     ok = sync_vault(vault, [note_rel, "00_META/projects/manifest.yaml"], verdict="absorb", message=f"archive project {slug}")
     return 0 if ok else 1
 
-def cli_update(vault: Path, slug: str, proximo_passo: str | None = None, bloqueio: str | None = None, fase: str | None = None, prioridade: str | None = None) -> int:
+def cli_update(
+    vault: Path,
+    slug: str,
+    proximo_passo: str | None = None,
+    bloqueio: str | None = None,
+    fase: str | None = None,
+    prioridade: str | None = None,
+    status: str | None = None,
+) -> int:
     try:
         manifest = load_manifest(vault)
     except Exception as exc:
@@ -465,6 +492,10 @@ def cli_update(vault: Path, slug: str, proximo_passo: str | None = None, bloquei
         data["prioridade"] = prioridade
         if "prioridade" not in order:
             order.append("prioridade")
+    if status is not None:
+        data["status"] = status
+        if "status" not in order:
+            order.append("status")
 
     frontmatter.write_note(note_path, data, order, body)
 

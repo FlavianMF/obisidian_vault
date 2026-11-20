@@ -689,11 +689,27 @@ def run_projects(args, vault: Path) -> int:
         if args.action == "validate":
             return projects.cli_validate(vault)
         if args.action == "add":
-            return projects.cli_add(vault, args.slug, repo=args.repo, checkout=args.checkout, branch=args.branch)
+            return projects.cli_add(
+                vault,
+                args.slug,
+                repo=args.repo,
+                checkout=args.checkout,
+                branch=args.branch,
+                harness=args.harness,
+                model=args.model,
+            )
         if args.action == "archive":
             return projects.cli_archive(vault, args.slug)
         if args.action == "update":
-            return projects.cli_update(vault, args.slug, proximo_passo=args.proximo_passo, bloqueio=args.bloqueio, fase=args.fase, prioridade=args.prioridade)
+            return projects.cli_update(
+                vault,
+                args.slug,
+                proximo_passo=args.proximo_passo,
+                bloqueio=args.bloqueio,
+                fase=args.fase,
+                prioridade=args.prioridade,
+                status=args.status,
+            )
         if args.action == "activity":
             import projects_state
             if args.activity_action == "set":
@@ -914,9 +930,11 @@ def build_parser(command: str | None = None) -> argparse.ArgumentParser:
     proj_act.add_parser("validate", parents=[common], help="validate projects manifest and notes")
     p_add = proj_act.add_parser("add", parents=[common], help="add project to manifest and create note")
     p_add.add_argument("slug")
-    p_add.add_argument("--repo", required=True)
+    p_add.add_argument("--repo", default="local", help="repository URL or slug (default: local)")
     p_add.add_argument("--checkout", required=True)
     p_add.add_argument("--branch", default="master")
+    p_add.add_argument("--harness", default="claude")
+    p_add.add_argument("--model", default="sonnet")
     p_arch = proj_act.add_parser("archive", parents=[common], help="archive a project")
     p_arch.add_argument("slug")
     p_up = proj_act.add_parser("update", parents=[common], help="update project note fields")
@@ -925,6 +943,7 @@ def build_parser(command: str | None = None) -> argparse.ArgumentParser:
     p_up.add_argument("--bloqueio", default=None)
     p_up.add_argument("--fase", default=None)
     p_up.add_argument("--prioridade", choices=("P1", "P2", "P3"), default=None)
+    p_up.add_argument("--status", choices=sorted(STATUSES), default=None)
 
     p_act = proj_act.add_parser("activity", parents=[common], help="manage implementer activity state")
     p_act_sub = p_act.add_subparsers(dest="activity_action", required=True)
