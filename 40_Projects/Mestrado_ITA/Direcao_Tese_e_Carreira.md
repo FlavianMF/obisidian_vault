@@ -7,6 +7,7 @@ provenance: projetos_ita
 project: projetos_ita
 verified: 2026-10-09 via conversa com o usuário + notas em projetos_ita/notes/
 confidence: medium
+status: active
 ---
 
 # Direção da Tese e da Carreira

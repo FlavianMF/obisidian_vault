@@ -7,6 +7,7 @@ provenance: MB-249
 project: MB-249
 scope: project
 confidence: medium
+status: archived
 ---
 
 # MB-249 - Guia de Estudo

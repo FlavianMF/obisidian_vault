@@ -4,7 +4,7 @@ type: project
 tags: [project, agentic-ai, docker, infrastructure]
 created: 2026-05-21
 provenance: manual
-status: active
+status: archived
 path: /home/flv/projetos_ai/hermes_docker
 ---
 

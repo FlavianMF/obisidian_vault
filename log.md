@@ -94,3 +94,9 @@ Notas criadas:
 Notas enriquecidas (seção Atualização):
 - [[Local Primeiro no Traycer - Roteamento de Agentes para llama.cpp com Escalonamento]]
 - [[Medir baseline de contexto pelos transcripts do Claude Code]]
+
+## [2026-11-20 15:00] organizacao | Atualiza cadastro de projetos ativos (sb projects) e cria 30_MOCs/Painel de Projetos.md
+
+- Atualizado: `00_META/projects/manifest.yaml` (11 projetos ativos, separando `secretario_projetos`, `dotfiles` e `obsidian_vault`)
+- Criados/atualizados em `40_Projects/`: `dotfiles.md`, `outlet_promo.md`, `obsidian_vault.md`, `effortless.md`, `jev-workflow.md`, `projetos_pesquisa.md`, `harness2.md`, `llm-boost.md`, `projetos_router.md`, `secretario_projetos.md`, `flows_editor.md`, além de status em `hermes_docker.md`, `ollama-8gb-configs.md`, `birthday_counter - Engenharia e Arquitetura.md`, `Palestra_SE_Business.md`, `MB-249 - Guia de Estudo.md` e `Mestrado_ITA/Direcao_Tese_e_Carreira.md`
+- Criado: `30_MOCs/Painel de Projetos.md`

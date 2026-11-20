@@ -4,7 +4,7 @@ type: project
 tags: [project, ollama, llm, vram, wsl2, capella, opencode]
 created: 2026-10-15
 provenance: ollama-8gb-configs
-status: active
+status: archived
 verified: 2026-10-15 via leitura completa do repo (1 commit: ba5eff1)
 path: /mnt/c/Users/User/Documents/ollama-8gb-configs
 ---

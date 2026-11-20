@@ -10,8 +10,8 @@ status: active
 scope: project
 fase: planejamento
 prioridade: P1
-proximo_passo: Rodar a Sprint 01 (spike do ambiente)
-bloqueio:
+proximo_passo: Definir escopo do secretário separado do sb e do dotfiles
+bloqueio: 
 traycer_task: e1da89de-b22a-4569-b86c-52fa24ae8538
 ---
 

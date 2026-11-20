@@ -4,6 +4,7 @@ type: project
 tags: []
 created: 2026-05-21
 provenance: manual
+status: completed
 ---
 
 # Palestra: O Método NASA para Desenvolvimento de Produtos de Elite

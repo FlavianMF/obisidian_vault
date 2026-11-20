@@ -9,11 +9,11 @@ web:
 projects:
 - slug: secretario_projetos
   note: 40_Projects/secretario_projetos.md
-  repo: git@github.com:FlavianMF/dotfiles.git
-  checkout: ~/dotfiles
+  repo: local
+  checkout: /home/flv/projetos_claude/secretario
   branch: master
   setup: []
-  test: make test
+  test: ''
   harness: claude
   model: sonnet
   effort: high
@@ -23,6 +23,105 @@ projects:
   repo: FlavianMF/flows-editor
   checkout: /home/flv/projetos_claude/flows-editor
   branch: main
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: dotfiles
+  note: 40_Projects/dotfiles.md
+  repo: https://github.com/FlavianMF/dotfiles.git
+  checkout: /home/flv/dotfiles
+  branch: master
+  setup: []
+  test: make test
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: outlet_promo
+  note: 40_Projects/outlet_promo.md
+  repo: https://github.com/FlavianMF/outlet_promo.git
+  checkout: /home/flv/outlet_promo
+  branch: develop
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: obsidian_vault
+  note: 40_Projects/obsidian_vault.md
+  repo: https://github.com/FlavianMF/obisidian_vault.git
+  checkout: /home/flv/obsidian_vault
+  branch: master
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: effortless
+  note: 40_Projects/effortless.md
+  repo: https://github.com/FlavianMF/effortless.git
+  checkout: /home/flv/projetos_claude/effortless
+  branch: main
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: jev-workflow
+  note: 40_Projects/jev-workflow.md
+  repo: https://github.com/FlavianMF/jev-workflow.git
+  checkout: /home/flv/projetos_claude/jev-workflow
+  branch: main
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: projetos_pesquisa
+  note: 40_Projects/projetos_pesquisa.md
+  repo: local
+  checkout: /home/flv/projetos_pesquisa
+  branch: feat/pack-cnpj
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: harness2
+  note: 40_Projects/harness2.md
+  repo: https://github.com/google-research/harness2.git
+  checkout: /home/flv/projetos_harness/harness2
+  branch: feat/traycer-proposer-channel
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: llm-boost
+  note: 40_Projects/llm-boost.md
+  repo: https://github.com/FlavianMF/llm-boost.git
+  checkout: /home/flv/projetos_llm_boost
+  branch: main
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: projetos_router
+  note: 40_Projects/projetos_router.md
+  repo: local
+  checkout: /home/flv/projetos_router
+  branch: master
   setup: []
   test: ''
   harness: claude

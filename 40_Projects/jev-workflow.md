@@ -9,6 +9,10 @@ confidence: low
 verified: 2026-09-30 via gh repo create e leitura do plano
 status: active
 scope: project
+prioridade: P2
+fase: execucao
+proximo_passo: Validar verbo router e calibrar hooks
+bloqueio: 
 ---
 
 # Projeto jev-workflow
