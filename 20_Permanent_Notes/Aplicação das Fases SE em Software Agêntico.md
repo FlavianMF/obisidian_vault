@@ -5,6 +5,7 @@ project: birthday_counter
 tags: [systems-engineering, lifecycle, nasa-se, agents]
 created: 2026-05-21
 provenance: birthday_counter
+confidence: low
 ---
 
 # Aplicação das Fases SE em Software Agêntico

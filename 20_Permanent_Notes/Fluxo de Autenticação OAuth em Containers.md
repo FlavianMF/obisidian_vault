@@ -5,6 +5,7 @@ project: hermes_docker
 tags: [oauth, security, docker, networking]
 created: 2026-05-21
 provenance: hermes_docker
+confidence: low
 ---
 
 # Fluxo de Autenticação OAuth em Containers

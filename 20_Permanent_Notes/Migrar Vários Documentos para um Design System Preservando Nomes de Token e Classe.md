@@ -5,6 +5,7 @@ tags: [css, refactoring, design-system, html, agentic-ai]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Migrar Vários Documentos para um Design System Preservando Nomes de Token e Classe

@@ -4,6 +4,7 @@ type: pattern
 tags: [systems-engineering, semp, use-case, web-development, nasa-standard]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🚀 Caso de Uso: SEMP aplicado ao Birthday Counter

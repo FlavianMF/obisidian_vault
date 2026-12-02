@@ -4,6 +4,7 @@ type: pattern
 tags: [figma, figjam, use_figma, mcp, template, project-model-canvas, cdp]
 created: 2026-09-28
 provenance: residencia_00
+confidence: low
 ---
 
 # Reconstruir Template FigJam via use_figma a partir de Medidas de Print

@@ -4,6 +4,7 @@ type: trap
 tags: [design-system, documentation, agentic-ai, frontend, armadilha]
 created: 2026-09-20
 provenance: impeccable
+confidence: low
 ---
 
 # Design System Documentado Depois do Build, Não Antes

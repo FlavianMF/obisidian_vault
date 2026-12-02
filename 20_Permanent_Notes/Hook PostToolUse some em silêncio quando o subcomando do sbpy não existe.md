@@ -1,12 +1,14 @@
 ---
 title: "Hook PostToolUse some em silêncio quando o subcomando do sb.py não existe"
-type: permanent
+type: trap
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [second-brain, triagem-noturna, trap, traycer-dotfiles-chipper-platypus-46ef31bf4e13]
 source_inbox: "925ce88b-hook-posttooluse-some-em-silencio-quando-o-subcomando-do-sb.md"
 tier: "L2"
 score: 0.728
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Hook PostToolUse some em silêncio quando o subcomando do sb.py não existe

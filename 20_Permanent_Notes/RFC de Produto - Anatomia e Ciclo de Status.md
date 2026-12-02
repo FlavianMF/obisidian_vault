@@ -5,6 +5,7 @@ tags: [rfc, adr, architecture-decision, documentation, traceability, project-met
 created: 2026-09-11
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # RFC de Produto - Anatomia e Ciclo de Status

@@ -5,6 +5,7 @@ tags: [agentic-ai, skills, design, frontend, claude-code, armadilha]
 created: 2026-09-20
 provenance: taste-skill
 verified: 2026-09-20 via grep cruzado em ~/.agents/skills/*/SKILL.md e ~/.claude/skills/impeccable/
+confidence: low
 ---
 
 # Skills de Design se Contradizem Entre Si, Dentro e Fora do Pacote

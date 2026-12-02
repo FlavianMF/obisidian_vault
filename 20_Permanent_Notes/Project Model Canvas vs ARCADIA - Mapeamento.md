@@ -4,6 +4,7 @@ type: pattern
 tags: [mbse, arcadia, project-model-canvas, systems-engineering, product-definition, verification-validation, llm-council, research-design]
 created: 2026-09-03
 provenance: residencia_00
+confidence: low
 ---
 
 # 🎯 Project Model Canvas vs ARCADIA — Mapeamento

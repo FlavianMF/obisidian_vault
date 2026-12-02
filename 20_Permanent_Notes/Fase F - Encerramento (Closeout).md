@@ -4,6 +4,7 @@ type: concept
 tags: [nasa-se, lifecycle, decommissioning, disposal, closeout]
 created: 2026-05-21
 provenance: NASA SE Handbook / INCOSE
+confidence: low
 ---
 
 # Fase F - Encerramento (Closeout)

@@ -1,12 +1,14 @@
 ---
 title: "Deck por passos: seek no voltar, transição só no avançar"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [flv, presentation, transitions]
 source_inbox: "959a9785-deck-por-passos-seek-no-voltar-transicao-so-no-avancar.md"
 tier: "L1"
 score: 0.78
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Deck por passos: seek no voltar, transição só no avançar

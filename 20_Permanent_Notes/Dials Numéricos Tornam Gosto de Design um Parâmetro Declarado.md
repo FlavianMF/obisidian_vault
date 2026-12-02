@@ -5,6 +5,7 @@ tags: [design, frontend, agentic-ai, prompt-engineering, brief, parametrizacao]
 created: 2026-09-20
 provenance: taste-skill
 verified: 2026-09-20 via leitura de ~/.agents/skills/design-taste-frontend/SKILL.md (1206 linhas)
+confidence: low
 ---
 
 # Dials Numéricos Tornam Gosto de Design um Parâmetro Declarado

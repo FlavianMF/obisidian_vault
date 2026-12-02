@@ -5,6 +5,7 @@ tags: [agentic-ai, git, workflow, automation, worktree, conventional-commits]
 created: 2026-05-21
 provenance: manual
 project: orbita-platform
+confidence: low
 ---
 
 # Skill: Fluxo de Trabalho de Feature Branch

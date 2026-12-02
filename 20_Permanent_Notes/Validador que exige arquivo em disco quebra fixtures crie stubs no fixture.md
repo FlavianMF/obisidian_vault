@@ -1,12 +1,14 @@
 ---
 title: "Validador que exige arquivo em disco quebra fixtures: crie stubs no fixture"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [agent, flows, validation]
 source_inbox: "4bbc5ad8-validador-que-exige-arquivo-em-disco-quebra-fixtures-crie-st.md"
 tier: "L1"
 score: 0.753
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Validador que exige arquivo em disco quebra fixtures: crie stubs no fixture

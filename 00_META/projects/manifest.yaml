@@ -128,3 +128,25 @@ projects:
   model: sonnet
   effort: high
   env: []
+- slug: herdr
+  note: 40_Projects/herdr.md
+  repo: local
+  checkout: /home/flv/herdr
+  branch: master
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []
+- slug: hardr-project
+  note: 40_Projects/hardr-project.md
+  repo: local
+  checkout: /home/flv/hardr-project
+  branch: master
+  setup: []
+  test: ''
+  harness: claude
+  model: sonnet
+  effort: high
+  env: []

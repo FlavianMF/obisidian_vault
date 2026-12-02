@@ -6,6 +6,7 @@ created: 2026-09-17
 provenance: correcoes_docs_tcc
 project: correcoes_docs_tcc
 verified: 2026-09-17 via leitura das 16 avaliações e das 8 entradas de docs/playbook.md
+confidence: low
 ---
 
 # Toda Checagem Barata Passa - Documentação Falha na Ligação, Não na Presença

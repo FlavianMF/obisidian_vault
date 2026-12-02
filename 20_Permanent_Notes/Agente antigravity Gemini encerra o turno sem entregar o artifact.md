@@ -1,12 +1,14 @@
 ---
 title: "Agente antigravity (Gemini) encerra o turno sem entregar o artifact"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [traycer, agent, gemini, artifact]
 source_inbox: "97a2cd02-agente-antigravity-gemini-encerra-o-turno-sem-entregar-o-art.md"
 tier: "L2"
 score: 0.735
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Agente antigravity (Gemini) encerra o turno sem entregar o artifact

@@ -1,9 +1,10 @@
 ---
 title: Capella no Processo de Definição de Produto
-type: permanent
+type: concept
 tags: [capella, mbse, arcadia, product-definition, visualization]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🚀 Capella no Processo de Definição de Produto

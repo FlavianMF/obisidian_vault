@@ -4,6 +4,7 @@ type: concept
 tags: [systems-engineering, verification, validation, birthday_counter, semp]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # ✅ Matriz de Verificação e Validação (V&V Matrix)

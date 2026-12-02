@@ -6,6 +6,7 @@ created: 2026-09-08
 provenance: capella_llm_window
 project: capella_llm_window
 verified: 2026-09-11 via leitura de docs/ do orbita-platform (RFCs, plano de fase, playbook)
+confidence: low
 ---
 
 # Checklist de Bootstrap de Workflow de Desenvolvimento

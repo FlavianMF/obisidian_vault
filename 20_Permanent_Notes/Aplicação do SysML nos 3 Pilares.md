@@ -4,6 +4,7 @@ type: concept
 tags: []
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # Aplicação do SysML nos 3 Pilares da SE

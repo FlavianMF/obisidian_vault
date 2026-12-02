@@ -1,12 +1,14 @@
 ---
 title: "Medir baseline de contexto pelos transcripts do Claude Code"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [claudie, code, baseline, context, transcripts]
 source_inbox: "1dd8b244-medir-baseline-de-contexto-pelos-transcripts-do-claude-code.md"
 tier: "L1"
 score: 0.707
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Medir baseline de contexto pelos transcripts do Claude Code

@@ -5,6 +5,7 @@ tags: [taste-skill, design, frontend, claude-code, skills, agentic-ai]
 created: 2026-09-20
 provenance: taste-skill
 verified: 2026-09-20 via instalação local (~/.agents/.skill-lock.json, 13 skills, 2026-09-20T14:57Z) + tasteskill.dev + github Leonxlnx/taste-skill
+confidence: low
 ---
 
 # Taste Skill

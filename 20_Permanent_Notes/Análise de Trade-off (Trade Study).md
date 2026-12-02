@@ -4,6 +4,7 @@ type: pattern
 tags: [decision-making, trade-off, systems-engineering, optimization]
 created: 2026-05-21
 provenance: unknown
+confidence: low
 ---
 
 # Análise de Trade-off (Trade Study)

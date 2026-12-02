@@ -7,6 +7,7 @@ provenance: orbita-platform
 project: orbita-platform
 seen_in: [outlet_promo]
 verified: 2026-10-30 via revisão web, não reproduzido
+confidence: low
 ---
 
 # Pedido de Sistema Novo Costuma Ser Delta de Sistema Existente

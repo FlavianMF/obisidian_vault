@@ -5,6 +5,7 @@ project: birthday_counter
 tags: [agentic-ai, systems-engineering, automation, architecture]
 created: 2026-05-21
 provenance: birthday_counter
+confidence: low
 ---
 
 # Engenharia de Sistemas Agêntica (Agentic Systems Engineering)

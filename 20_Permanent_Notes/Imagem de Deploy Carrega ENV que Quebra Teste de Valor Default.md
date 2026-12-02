@@ -5,6 +5,7 @@ tags: [docker, testing, ci-cd, environment, nextjs, armadilha]
 created: 2026-09-20
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Imagem de Deploy Carrega ENV que Quebra Teste de Valor Default

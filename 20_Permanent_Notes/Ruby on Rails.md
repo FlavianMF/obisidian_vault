@@ -1,9 +1,10 @@
 ---
 title: Ruby on Rails
-type: permanent
+type: concept
 tags: [ruby, rails, framework, web]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 💎 Ruby on Rails

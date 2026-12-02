@@ -1,12 +1,14 @@
 ---
 title: "Motor de fluxo: sucesso da fase = saída mudou desde o send"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [agent, flows, t3-t4]
 source_inbox: "75893f53-motor-de-fluxo-sucesso-da-fase-saida-mudou-desde-o-send.md"
 tier: "L1"
 score: 0.706
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Motor de fluxo: sucesso da fase = saída mudou desde o send

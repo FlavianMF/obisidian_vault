@@ -5,6 +5,7 @@ tags: [python4capella, capella, emf, eclipse, ease, containment, py4j]
 created: 2026-08-13
 provenance: capella_mcp
 project: capella_mcp
+confidence: low
 ---
 
 # Python4Capella get_contents() é Snapshot Desconectado — Containment Real Exige get_owned_<X>()

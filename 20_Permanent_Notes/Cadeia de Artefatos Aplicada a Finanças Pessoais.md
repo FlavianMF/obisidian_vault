@@ -4,6 +4,7 @@ type: pattern
 tags: [project-methodology, financas-pessoais, prd, plano-de-fase, aceite, trade-off, v-and-v]
 created: 2026-09-19
 provenance: budget_report
+confidence: low
 ---
 
 # Cadeia de Artefatos Aplicada a Finanças Pessoais

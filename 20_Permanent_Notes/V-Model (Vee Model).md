@@ -4,6 +4,7 @@ type: concept
 tags: [systems-engineering, lifecycle, verification, validation, incose]
 created: 2026-05-21
 provenance: unknown
+confidence: low
 ---
 
 # V-Model (Vee Model)

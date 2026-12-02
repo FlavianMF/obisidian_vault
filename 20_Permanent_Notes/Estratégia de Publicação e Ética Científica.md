@@ -4,6 +4,7 @@ type: pattern
 tags: [publication, ethics, journals, academic-career]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🎯 Estratégia de Publicação e Ética Científica

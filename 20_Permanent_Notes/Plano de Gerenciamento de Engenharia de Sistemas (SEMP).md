@@ -4,6 +4,7 @@ type: concept
 tags: [systems-engineering, management, nasa, incose, documentation, planning]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 📋 Systems Engineering Management Plan (SEMP)

@@ -4,6 +4,7 @@ type: trap
 tags: [eclipse, ease, py4j, python, rcp]
 created: 2026-08-11
 provenance: capella_mcp
+confidence: low
 ---
 
 # Addons de Scripting Eclipse (EASE) Não São Pip-Instaláveis

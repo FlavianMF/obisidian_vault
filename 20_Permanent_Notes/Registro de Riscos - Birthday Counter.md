@@ -4,6 +4,7 @@ type: concept
 tags: [systems-engineering, risk-management, birthday_counter, semp]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # ⚠️ Registro de Riscos Técnicos (Technical Risk Register)

@@ -4,6 +4,7 @@ type: concept
 tags: [nasa-se, lifecycle, operations, maintenance, sustainment]
 created: 2026-05-21
 provenance: NASA SE Handbook / INCOSE
+confidence: low
 ---
 
 # Fase E - Operações e Sustentação

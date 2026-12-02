@@ -4,6 +4,7 @@ type: pattern
 tags: [research-design, methodology, mbse, llm-council, verification-validation]
 created: 2026-09-10
 provenance: residencia_00
+confidence: low
 ---
 
 # 🎯 Sem Log de Atribuição Por Trilha, Desenho Paralelo Não Prova Eficácia Causal

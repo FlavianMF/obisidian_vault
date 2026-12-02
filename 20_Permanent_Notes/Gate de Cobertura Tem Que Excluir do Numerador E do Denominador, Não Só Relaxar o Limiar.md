@@ -5,6 +5,7 @@ tags: [ci-cd, testing, code-coverage, quality-gates]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Gate de Cobertura Tem Que Excluir do Numerador E do Denominador, Não Só Relaxar o Limiar

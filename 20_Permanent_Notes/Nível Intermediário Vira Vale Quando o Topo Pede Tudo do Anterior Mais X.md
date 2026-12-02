@@ -6,6 +6,7 @@ created: 2026-09-17
 provenance: correcoes_docs_tcc
 project: correcoes_docs_tcc
 verified: 2026-09-17 via distribuição das 16 notas em NOTAS.md
+confidence: low
 ---
 
 # Nível Intermediário Vira Vale Quando o Topo Pede Tudo do Anterior Mais X

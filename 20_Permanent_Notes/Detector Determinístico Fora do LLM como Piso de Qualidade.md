@@ -5,6 +5,7 @@ tags: [agentic-ai, quality, hooks, linter, design, claude-code, ci]
 created: 2026-09-20
 provenance: impeccable
 verified: 2026-09-20 via execução local do binário (engine 0.1.5) sobre fixture de slop
+confidence: low
 ---
 
 # Detector Determinístico Fora do LLM como Piso de Qualidade

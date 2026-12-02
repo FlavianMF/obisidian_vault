@@ -42,3 +42,7 @@ Mapa do que o vault sabe sobre **escolher a ferramenta, o modelo e o cache** ao 
 
 - [[Second Brain - Ondas de Performance, FinOps e Triagem Noturna]] — as quatro ondas e o estado de cada uma.
 - [[Notas Perenes Só se Acrescentam - Conflito Vira Callout]] — a regra de escrita do vault.
+
+## 🔀 Orquestradores e arquiteturas externas
+
+- [[OpenRig - Orquestrador Multi-Agente em Equipes Persistentes]] — runtime multi-agente local com `RigSpec`, seats em `tmux`, filas SQLite e MCP.

@@ -5,6 +5,7 @@ tags: [agentic-ai, permissions, approval-gate, async-architecture, tool-use]
 created: 2026-09-08
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Permission-as-Deferred-Promise para Approval Gates de Agente

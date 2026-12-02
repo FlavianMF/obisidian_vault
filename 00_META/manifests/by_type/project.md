@@ -1,6 +1,6 @@
 | Path | Title | Tags | Created | Provenance | Confidence | Seen in | Summary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20_Permanent_Notes/birthday_counter.md | Projeto birthday_counter | project, web-development, systems-engineering, case-study | 2026-05-21 | manual |  |  | Um projeto web (Birthday Counter Experience) desenvolvido pelo Hermes Agent para demonstrar a aplicação de Engenharia de Sistemas no ciclo de vida de software… |
+| 20_Permanent_Notes/birthday_counter.md | Projeto birthday_counter | project, web-development, systems-engineering, case-study | 2026-05-21 | manual | low |  | Um projeto web (Birthday Counter Experience) desenvolvido pelo Hermes Agent para demonstrar a aplicação de Engenharia de Sistemas no ciclo de vida de software… |
 | 40_Projects/MB-249 - Guia de Estudo.md | MB-249 - Guia de Estudo | mb-249, logistica, suportabilidade, ils, ips, lcc, ciclo-de-vida, conops, fab | 2026-10-12 | MB-249 | medium |  | Disciplina: MB-249 Logística no Desenvolvimento de Sistemas Aeroespaciais Complexos (Mestrado Profissional ITA-EMBRAER, Turma 2). Professor: Prof. Donizeti de… |
 | 40_Projects/Mestrado_ITA/Direcao_Tese_e_Carreira.md | Direção da Tese e da Carreira — Consultoria Primeiro, Pesquisa como Credencial | mestrado, carreira, consultoria, mbse, agentic-ai, certificacao, capella | 2026-10-09 | projetos_ita | medium |  | Origem: Proposta_Pesquisa_MBSE_AI (mai/2026) e Palestra_SE_Business (mai/2026). Esta nota registra a virada de out/2026. |
 | 40_Projects/Mestrado_ITA/Proposta_Pesquisa_MBSE_AI.md | Proposta_Pesquisa_MBSE_AI |  | 2026-05-21 | manual |  |  | Título: MBSE com Agentic AI |
@@ -31,7 +31,9 @@
 | 40_Projects/dotfiles.md | dotfiles | project | 2026-11-20 |  | low |  |  |
 | 40_Projects/effortless.md | effortless | project | 2026-11-20 |  | low |  |  |
 | 40_Projects/flows_editor.md | flows_editor | project | 2026-11-12 |  | low |  | Ferramenta para criar e rodar fluxos de automação com agentes de código (motor em engine/, filhos do Traycer por fase, portões humanos). O repo guarda o… |
+| 40_Projects/hardr-project.md | hardr-project | project | 2026-11-20 |  | low |  | Projeto dedicado à integração do Herdr com outras ferramentas e projetos do workspace (/home/flv/hardr-project). |
 | 40_Projects/harness2.md | harness2 | project | 2026-11-20 |  | low |  |  |
+| 40_Projects/herdr.md | herdr | project | 2026-11-20 |  | low |  | Projeto dedicado ao setup e configuração do Herdr (repositório em /home/flv/herdr, separado de dotfiles/herdr). |
 | 40_Projects/hermes_docker.md | Projeto hermes_docker | project, agentic-ai, docker, infrastructure | 2026-05-21 | manual |  |  | Infraestrutura em containers para execução isolada e segura do Hermes Agent em ambiente de desenvolvimento. |
 | 40_Projects/hermes_validator.md | Projeto hermes_validator | project, agentic-ai, crewai, automation, education | 2026-05-21 | manual |  |  | Sistema de validação e avaliação técnica automatizada de entregas de alunos (IoT), utilizando agentes de IA e scripts de processamento em massa. |
 | 40_Projects/jev-workflow.md | Projeto jev-workflow | project, agentic-ai, claude-code, jev, typesafe, hooks | 2026-09-30 | jev-workflow | low | jev-workflow | Nota-ponteiro. O plano completo vive no repo, não aqui. |

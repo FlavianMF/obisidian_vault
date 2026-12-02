@@ -5,6 +5,7 @@ tags: [project-methodology, conteudo, marca, prd, rfc, plano-de-fase, consultori
 created: 2026-09-14
 provenance: projetos_insta
 project: projetos_insta
+confidence: low
 ---
 
 # Cadeia de Artefatos Aplicada a Projeto de Conteúdo e Marca

@@ -1,12 +1,14 @@
 ---
 title: "python3 do PATH sem pytest em worktree do Traycer"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [python, pytest, traycer, harness2]
 source_inbox: "7cd74ba1-python3-do-path-sem-pytest-em-worktree-do-traycer.md"
 tier: "L2"
 score: 0.733
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # python3 do PATH sem pytest em worktree do Traycer

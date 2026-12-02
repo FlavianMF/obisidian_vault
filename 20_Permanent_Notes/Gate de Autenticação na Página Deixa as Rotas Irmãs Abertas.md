@@ -5,6 +5,7 @@ tags: [security, frontend, nextjs, app-router, authentication, layout, armadilha
 created: 2026-09-20
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Gate de Autenticação na Página Deixa as Rotas Irmãs Abertas

@@ -1,12 +1,14 @@
 ---
 title: "TextField do Flutter: autofillHints padrão é lista vazia, não null"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [flutter, dart, onboarding]
 source_inbox: "709af14b-textfield-do-flutter-autofillhints-padrao-e-lista-vazia-nao.md"
 tier: "L2"
 score: 0.755
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # TextField do Flutter: autofillHints padrão é lista vazia, não null

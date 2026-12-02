@@ -5,6 +5,7 @@ tags: [mcp, llm, protocol, tool-use]
 created: 2026-08-14
 provenance: capella_mcp
 project: capella_mcp
+confidence: low
 ---
 
 # Model Context Protocol (MCP)

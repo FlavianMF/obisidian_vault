@@ -5,6 +5,7 @@ tags: [api-design, documentation, contract, typescript, llm]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Contrato de API que Documenta Comportamento e Custo

@@ -4,6 +4,7 @@ type: pattern
 tags: [chrome, chromium, headless, wsl2, ubuntu, apt, snap]
 created: 2026-09-21
 provenance: residencia_00
+confidence: low
 ---
 
 # Chrome Headless em WSL2 - .deb Oficial, Não apt chromium

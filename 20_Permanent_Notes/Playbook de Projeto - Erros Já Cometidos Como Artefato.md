@@ -5,6 +5,7 @@ tags: [documentation, agentic-ai, dev-workflow, traps, onboarding, project-metho
 created: 2026-09-11
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Playbook de Projeto - Erros Já Cometidos Como Artefato

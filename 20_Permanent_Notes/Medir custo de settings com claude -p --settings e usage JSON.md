@@ -1,12 +1,14 @@
 ---
 title: "Medir custo de settings com claude -p --settings e usage JSON"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [claude, settings, performance, usage]
 source_inbox: "fe334fed-medir-custo-de-settings-com-claude-p-settings-e-usage-json.md"
 tier: "L2"
 score: 0.766
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Medir custo de settings com claude -p --settings e usage JSON

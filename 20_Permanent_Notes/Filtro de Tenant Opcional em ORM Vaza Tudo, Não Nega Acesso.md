@@ -5,6 +5,7 @@ tags: [prisma, orm, multi-tenant, security, typescript, sql, armadilha]
 created: 2026-09-20
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Filtro de Tenant Opcional em ORM Vaza Tudo, Não Nega Acesso
@@ -97,4 +98,3 @@ Tratar como "sem filtro" seria o vazamento original. O correto é reconhecer
 que são duas decisões: um gate responde a primeira, o escopo responde a
 segunda — e `{ in: [] }` é a tradução certa de "nenhum tenant privado", não um
 caso degenerado a evitar.
-

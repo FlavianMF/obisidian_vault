@@ -1,9 +1,10 @@
 ---
 title: Turbo
-type: permanent
+type: concept
 tags: [hotwire, turbo, frontend]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🚀 Turbo

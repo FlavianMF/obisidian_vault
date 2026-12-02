@@ -5,6 +5,7 @@ tags: [product, positioning, marketing, agentic-ai, research-to-product, mbse]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Anatomia de uma Landing de Agente — Posicionar Ferramenta de Pesquisa como Produto

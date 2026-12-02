@@ -5,6 +5,7 @@ tags: [agentic-ai, git, worktree, debugging, dev-workflow]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Confirmar Qual Worktree Está Sendo Testada Antes de Diagnosticar

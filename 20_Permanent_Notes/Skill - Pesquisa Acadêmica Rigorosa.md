@@ -4,6 +4,7 @@ type: pattern
 tags: [agentic-ai, research, academic, literature-review]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # Skill: Pesquisa Acadêmica Rigorosa

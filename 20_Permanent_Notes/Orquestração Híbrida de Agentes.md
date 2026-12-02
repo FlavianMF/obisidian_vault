@@ -5,6 +5,7 @@ project: hermes_validator
 tags: [agentic-ai, architecture, performance, optimization]
 created: 2026-05-21
 provenance: hermes_validator
+confidence: low
 ---
 
 # Orquestração Híbrida de Agentes

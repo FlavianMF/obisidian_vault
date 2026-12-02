@@ -5,6 +5,7 @@ tags: [prd, requirements, product, systems-engineering, project-methodology, sco
 created: 2026-09-11
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # PRD — Documento de Requisitos de Produto

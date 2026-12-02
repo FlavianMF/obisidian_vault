@@ -4,6 +4,7 @@ type: pattern
 tags: [figma, figjam, cdp, use_figma, mcp, quota, plugin-api, chrome]
 created: 2026-10-01
 provenance: residencia_cariri_projects
+confidence: low
 ---
 
 # Figma Plugin API via CDP no Chrome Logado - Contorna Cota do MCP

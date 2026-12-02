@@ -4,6 +4,7 @@ type: trap
 tags: [data-governance, confidentiality, research-design, multi-case-study, llm-council]
 created: 2026-09-10
 provenance: residencia_00
+confidence: low
 ---
 
 # ⚠️ Corpus Multiempresa Só Vira Dataset Reaproveitável Com Consentimento Explícito

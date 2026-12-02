@@ -1,12 +1,14 @@
 ---
 title: "Extrair página pública do Notion sem browser"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [notion, web-scraping, headless-browser]
 source_inbox: "fdda7e67-extrair-pagina-publica-do-notion-sem-browser.md"
 tier: "L1"
 score: 0.731
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Extrair página pública do Notion sem browser

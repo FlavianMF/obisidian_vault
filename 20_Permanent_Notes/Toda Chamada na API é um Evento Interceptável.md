@@ -5,6 +5,7 @@ tags: [agent-architecture, api-design, plugin-api, middleware, harness]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Toda Chamada na API é um Evento Interceptável

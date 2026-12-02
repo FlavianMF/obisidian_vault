@@ -1,12 +1,14 @@
 ---
 title: "Harness2 + flows: transporte Traycer compartilhado"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [artifacts, harness2, traycer]
 source_inbox: "e267a7d5-harness2-flows-transporte-traycer-compartilhado.md"
 tier: "L3"
 score: 0.764
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Harness2 + flows: transporte Traycer compartilhado

@@ -4,6 +4,7 @@ type: pattern
 tags: [agentic-ai, knowledge-management, second-brain]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # Skill: Sincronização de Conhecimento Recursiva

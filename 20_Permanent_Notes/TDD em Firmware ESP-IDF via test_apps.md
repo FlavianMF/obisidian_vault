@@ -4,6 +4,7 @@ type: pattern
 tags: [esp-idf, tdd, embedded, unity, testing, agentic-ai]
 created: 2026-09-09
 provenance: webnar_iot_genai
+confidence: low
 ---
 
 # TDD em Firmware ESP-IDF via test_apps

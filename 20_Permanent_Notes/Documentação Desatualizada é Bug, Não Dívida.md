@@ -5,6 +5,7 @@ tags: [documentation, dev-workflow, agentic-ai, second-brain, definition-of-done
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Documentação Desatualizada é Bug, Não Dívida

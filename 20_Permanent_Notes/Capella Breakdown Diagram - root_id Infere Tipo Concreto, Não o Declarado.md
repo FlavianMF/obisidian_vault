@@ -5,6 +5,7 @@ tags: [python4capella, capella, sirius, gmf, headless, eclipse]
 created: 2026-08-13
 provenance: capella_mcp
 project: capella_mcp
+confidence: low
 ---
 
 # Capella Breakdown Diagram — root_id Infere Tipo Concreto, Não o Declarado

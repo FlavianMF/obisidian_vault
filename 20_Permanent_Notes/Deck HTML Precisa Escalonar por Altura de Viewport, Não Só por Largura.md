@@ -5,6 +5,7 @@ tags: [css, frontend, responsive, presentation, artifact, layout]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Deck HTML Precisa Escalonar por Altura de Viewport, Não Só por Largura

@@ -1,12 +1,14 @@
 ---
 title: "/context total esconde a economia da lista de skills"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [skills-auto-router, economia, API]
 source_inbox: "f5bf1c30-context-total-esconde-a-economia-da-lista-de-skills.md"
 tier: "L2"
 score: 0.756
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # /context total esconde a economia da lista de skills

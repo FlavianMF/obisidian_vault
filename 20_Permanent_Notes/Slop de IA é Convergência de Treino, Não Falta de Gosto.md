@@ -5,6 +5,7 @@ tags: [design, frontend, agentic-ai, css, typography, armadilha]
 created: 2026-09-20
 provenance: impeccable
 verified: 2026-09-20 via execução do detector (engine 0.1.5) sobre fixture deliberada
+confidence: low
 ---
 
 # Slop de IA é Convergência de Treino, Não Falta de Gosto

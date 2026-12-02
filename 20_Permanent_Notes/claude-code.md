@@ -5,6 +5,7 @@ tags: [ai-agent, cli, harness, agent-architecture, plugin-api, llm]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # claude-code

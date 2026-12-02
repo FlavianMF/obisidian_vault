@@ -6,6 +6,7 @@ created: 2026-09-17
 provenance: correcoes_docs_tcc
 project: correcoes_docs_tcc
 verified: 2026-09-17 via git log de correcoes_docs_tcc (commits f6fabff, baac003, 9f17952, d1aa8fe)
+confidence: low
 ---
 
 # Sessões Paralelas Perdem Escrita no Índice Compartilhado

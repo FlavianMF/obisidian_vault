@@ -5,6 +5,7 @@ project: hermes_validator
 tags: [architecture, organization, data-pipeline, best-practices]
 created: 2026-05-22
 provenance: hermes_validator
+confidence: low
 ---
 
 # 📂 Arquitetura de Diretórios para Pipelines de Validação

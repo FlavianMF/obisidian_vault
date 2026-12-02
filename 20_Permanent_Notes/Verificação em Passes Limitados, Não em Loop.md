@@ -4,6 +4,7 @@ type: pattern
 tags: [agentic-ai, quality, verification, cost, claude-code, workflow]
 created: 2026-09-20
 provenance: impeccable
+confidence: low
 ---
 
 # Verificação em Passes Limitados, Não em Loop

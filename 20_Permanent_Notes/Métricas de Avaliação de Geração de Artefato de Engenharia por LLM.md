@@ -5,6 +5,7 @@ tags: [metrics, benchmark, llm, cad, mbse, evaluation, code-generation]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Métricas de Avaliação de Geração de Artefato de Engenharia por LLM

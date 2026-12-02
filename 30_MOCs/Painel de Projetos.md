@@ -22,6 +22,8 @@ Visão consolidada dos projetos disponíveis para trabalho no workspace e dos ca
 | `obsidian_vault` | [[obsidian_vault]] | `execucao` | `/home/flv/obsidian_vault` | `master` | `https://github.com/FlavianMF/obisidian_vault.git` | `claude` / `sonnet` (`high`) | Avançar PRD-004 e consolidar sb projects | — |
 | `dotfiles` | [[dotfiles]] | `execucao` | `/home/flv/dotfiles` | `master` | `https://github.com/FlavianMF/dotfiles.git` | `claude` / `sonnet` (`high`) | Integrar PRs abertas (Herdr/Cockpit/install) | — |
 | `secretario_projetos` | [[secretario_projetos]] | `planejamento` | `/home/flv/projetos_claude/secretario` | `master` | `local` | `claude` / `sonnet` (`high`) | Definir escopo do secretário separado do sb e do dotfiles | — |
+| `herdr` | [[herdr]] | `execucao` | `/home/flv/herdr` | `master` | `local` | `claude` / `sonnet` (`high`) | Configurar setup do Herdr e sincronizar scripts/configs base | — |
+| `hardr-project` | [[hardr-project]] | `execucao` | `/home/flv/hardr-project` | `master` | `local` | `claude` / `sonnet` (`high`) | Integrar o Herdr com outras ferramentas e projetos | — |
 
 ### Prioridade P2
 

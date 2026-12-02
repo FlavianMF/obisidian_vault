@@ -4,6 +4,7 @@ type: pattern
 tags: [design, ux, product-design, frontend, agentic-ai]
 created: 2026-09-20
 provenance: impeccable
+confidence: low
 ---
 
 # Modo do Visitante Escolhe o Conjunto de Regras

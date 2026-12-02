@@ -5,6 +5,7 @@ tags: [css, frontend, dark-mode, artifact, presentation, screenshots]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Página com Screenshots de Um Tema Não Deve Suportar o Tema Oposto

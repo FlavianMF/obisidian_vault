@@ -5,6 +5,7 @@ tags: [mcp, mbse, sysml, capella, cad, competitive-landscape]
 created: 2026-08-15
 provenance: capella_mcp
 project: capella_mcp
+confidence: low
 ---
 
 # Paisagem de MCP Servers para MBSE e CAD

@@ -1,12 +1,14 @@
 ---
 title: "WebFetch resume a página; curl no .md cru lê o texto"
-type: permanent
+type: trap
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [second-brain, triagem-noturna, trap, traycer-capability-study]
 source_inbox: "a9759a34-webfetch-resume-a-pagina-curl-no-md-cru-le-o-texto.md"
 tier: "L2"
 score: 0.728
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # WebFetch resume a página; curl no .md cru lê o texto

@@ -4,6 +4,7 @@ type: pattern
 tags: [agentic-ai, prompt-engineering, claude-code, distribution, hooks, skills]
 created: 2026-09-20
 provenance: impeccable
+confidence: low
 ---
 
 # Uma Fonte de Regra, N Harnesses Compilados

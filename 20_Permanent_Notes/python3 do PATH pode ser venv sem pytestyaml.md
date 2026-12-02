@@ -1,12 +1,14 @@
 ---
 title: "python3 do PATH pode ser venv sem pytest/yaml"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [python, virtualenv, pytest, yaml]
 source_inbox: "971c2cf0-python3-do-path-pode-ser-venv-sem-pytest-yaml.md"
 tier: "L2"
 score: 0.757
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # python3 do PATH pode ser venv sem pytest/yaml

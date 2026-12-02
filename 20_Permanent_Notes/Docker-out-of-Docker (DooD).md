@@ -5,6 +5,7 @@ project: hermes_docker
 tags: [docker, security, performance]
 created: 2026-05-21
 provenance: hermes_docker
+confidence: low
 ---
 
 # Docker-out-of-Docker (DooD)

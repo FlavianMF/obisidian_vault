@@ -4,6 +4,7 @@ type: pattern
 tags: [systems-engineering, mbse, sysml-v2, agentic-ai, workflow]
 created: 2026-05-21
 provenance: Academic Research 2024-2025 + 3 Pilares Framework
+confidence: low
 ---
 
 # 🚀 Processo de Definição Pré-Desenvolvimento

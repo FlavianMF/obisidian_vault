@@ -5,6 +5,7 @@ tags: [prompt-engineering, agentic-ai, quality, skills, design, checklist]
 created: 2026-09-20
 provenance: taste-skill
 verified: 2026-09-20 via leitura de ~/.agents/skills/design-taste-frontend/SKILL.md linhas 253, 687-701, 910-979
+confidence: low
 ---
 
 # Regra Gradual é Ignorada pelo Agente, Regra Binária é Obedecida

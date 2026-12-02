@@ -4,6 +4,7 @@ type: pattern
 tags: [academic-writing, visualization, graphical-abstract, design]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🎨 Visualização Científica e Resumos Gráficos

@@ -1,12 +1,14 @@
 ---
 title: "Bateria de avaliação com Chrome headless: teto de concorrência e reduce no catálogo"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [chrome-headless, pixel-diff, concorrência, reduce-catalog]
 source_inbox: "ae9e61c6-bateria-de-avaliacao-com-chrome-headless-teto-de-concorrenci.md"
 tier: "L1"
 score: 0.749
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Bateria de avaliação com Chrome headless: teto de concorrência e reduce no catálogo

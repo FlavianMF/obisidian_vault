@@ -5,6 +5,7 @@ tags: [security, agent-architecture, plugin-api, policy, harness]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Autoridade por Assento na Cadeia de Hooks

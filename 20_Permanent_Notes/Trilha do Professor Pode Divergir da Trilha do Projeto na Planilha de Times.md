@@ -5,6 +5,7 @@ tags: [pnaat, residencia, planilha, alocação, mbse]
 created: 2026-09-21
 provenance: residencia_00
 project: residencia_00
+confidence: low
 ---
 
 Ao popular o dossiê da primeira empresa da residência PNAAT Cariri (Juá Produtos

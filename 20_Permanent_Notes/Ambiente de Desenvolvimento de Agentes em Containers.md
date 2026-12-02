@@ -5,6 +5,7 @@ project: hermes_docker
 tags: [docker, agentic-ai, isolation, dev-environment]
 created: 2026-05-21
 provenance: hermes_docker
+confidence: low
 ---
 
 # Ambiente de Desenvolvimento de Agentes em Containers

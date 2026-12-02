@@ -4,6 +4,7 @@ type: pattern
 tags: [design, agentic-ai, project-methodology, documentation, brief]
 created: 2026-09-20
 provenance: impeccable
+confidence: low
 ---
 
 # Contrato de Direção Antes do Código

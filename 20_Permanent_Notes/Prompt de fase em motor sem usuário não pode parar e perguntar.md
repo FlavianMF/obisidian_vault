@@ -1,12 +1,14 @@
 ---
 title: "Prompt de fase em motor sem usuário não pode 'parar e perguntar"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [agent, ecc, traycer, prompts]
 source_inbox: "0d1d9ac0-prompt-de-fase-em-motor-sem-usuario-nao-pode-parar-e-pergunt.md"
 tier: "L2"
 score: 0.786
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Prompt de fase em motor sem usuário não pode 'parar e perguntar

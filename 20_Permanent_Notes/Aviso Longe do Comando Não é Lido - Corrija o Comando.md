@@ -5,6 +5,7 @@ tags: [documentation, agentic-ai, dev-workflow, playbook, onboarding, technical-
 created: 2026-09-20
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Aviso Longe do Comando Não é Lido — Corrija o Comando

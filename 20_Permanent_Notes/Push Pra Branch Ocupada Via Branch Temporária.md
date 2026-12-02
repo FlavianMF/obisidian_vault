@@ -5,6 +5,7 @@ tags: [git, worktree, agentic-ai, dev-workflow]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Push Pra Branch Ocupada Via Branch Temporária

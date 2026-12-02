@@ -5,6 +5,7 @@ tags: [git, shell, scripting, unicode, second-brain-sync, automation]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # git status --porcelain Quota Caminhos com Espaço Mesmo com quotePath=false

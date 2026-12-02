@@ -5,6 +5,7 @@ tags: [financas-pessoais, metrica, baseline, diagnostico, orcamento]
 created: 2026-09-19
 provenance: budget_report
 verified: 2026-09-19 via export CSV jun-set/2026 (615 despesas, 27 receitas)
+confidence: low
 ---
 
 # Renda Estável com Extraordinário Mascarando Déficit

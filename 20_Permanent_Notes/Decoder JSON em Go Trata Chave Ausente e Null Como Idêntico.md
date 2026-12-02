@@ -5,6 +5,7 @@ tags: [go, golang, json, api-compatibility, openai-compatible]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Decoder JSON em Go Trata Chave Ausente e Null Como Idêntico

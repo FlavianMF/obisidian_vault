@@ -17,6 +17,9 @@ provenance: manual
 - [[PostgreSQL]]
 - [[JSONB]]
 
+## 🐧 Infra / WSL
+- [[WSL2 monta disco como read-only por ext4 corrompido no vhdx - fsck via --mount --bare resolve]]
+
 ## 🔗 Relacionado
 - [[Engenharia de Sistemas]]
 - [[Design de Interface com Agente]] — craft de interface e como fazer um agente produzi-lo

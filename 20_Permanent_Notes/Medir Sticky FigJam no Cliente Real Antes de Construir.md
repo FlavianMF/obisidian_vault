@@ -4,6 +4,7 @@ type: pattern
 tags: [figjam, sticky, medicao, cdp, use_figma, workflow, pm-canvas]
 created: 2026-10-01
 provenance: residencia_cariri_projects
+confidence: low
 ---
 
 # Medir Sticky FigJam no Cliente Real Antes de Construir

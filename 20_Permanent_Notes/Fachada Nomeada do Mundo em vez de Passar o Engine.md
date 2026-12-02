@@ -5,6 +5,7 @@ tags: [architecture, facade-pattern, testing, plugin-api, capability]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Fachada Nomeada do Mundo em vez de Passar o Engine

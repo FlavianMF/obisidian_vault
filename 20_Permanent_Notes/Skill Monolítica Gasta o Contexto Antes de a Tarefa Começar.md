@@ -5,6 +5,7 @@ tags: [agentic-ai, skills, claude-code, context-management, prompt-engineering, 
 created: 2026-09-20
 provenance: taste-skill
 verified: 2026-09-20 via wc -c em ~/.agents/skills/*/SKILL.md e ~/.claude/skills/impeccable/
+confidence: low
 ---
 
 # Skill Monolítica Gasta o Contexto Antes de a Tarefa Começar

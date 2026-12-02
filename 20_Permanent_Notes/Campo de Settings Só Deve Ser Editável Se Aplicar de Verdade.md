@@ -5,6 +5,7 @@ tags: [ux, settings, agentic-ai, product-design]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Campo de Settings Só Deve Ser Editável Se Aplicar de Verdade

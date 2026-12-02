@@ -5,6 +5,7 @@ tags: [multi-tenant, security, migration, dev-workflow, project-planning, increm
 created: 2026-09-20
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Etapa que Introduz Tenant Estreita a Leitura Antes de Ampliar

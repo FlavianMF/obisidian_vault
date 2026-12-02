@@ -4,6 +4,7 @@ type: concept
 tags: []
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # Detalhamento do Framework: Os 3 Pilares do Produto de Elite
@@ -56,4 +57,4 @@ Este documento detalha o passo a passo técnico para aplicar o rigor da Engenhar
 - [[MBSE]]
 - [[Palestra_SE_Business]]
 - [[Capella e os 3 Pilares - Exemplo Prático]]
-- 
+-

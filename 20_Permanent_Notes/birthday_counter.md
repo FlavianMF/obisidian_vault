@@ -6,6 +6,7 @@ created: 2026-05-21
 provenance: manual
 status: completed
 path: /home/flv/projetos_web/birthday_counter
+confidence: low
 ---
 
 # Projeto birthday_counter

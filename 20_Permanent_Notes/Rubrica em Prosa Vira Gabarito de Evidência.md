@@ -6,6 +6,7 @@ created: 2026-09-17
 provenance: correcoes_docs_tcc
 project: correcoes_docs_tcc
 verified: 2026-09-17 via aplicação do gabarito em 16 repositórios (ver seção final)
+confidence: low
 ---
 
 # Rubrica em Prosa Vira Gabarito de Evidência

@@ -6,6 +6,7 @@ created: 2026-09-28
 provenance: aijail
 seen_in: [aijail, obsidian_vault]
 verified: 2026-10-22 via candidato do agente em obsidian_vault, não reproduzido na revisão
+confidence: low
 ---
 
 # Script de Provisionamento com sudo Resolve $HOME Certo Mas Deixa Arquivos Root-Owned

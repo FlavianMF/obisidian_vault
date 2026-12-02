@@ -5,6 +5,7 @@ tags: [frontend, security, browser, localStorage, same-origin, architecture, arm
 created: 2026-09-20
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Escolher Subdomínio é Escolher Sessão Separada

@@ -4,6 +4,7 @@ type: pattern
 tags: [MBSE, SysML, academic-writing, systems-engineering, modeling]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 📐 Apresentação de Modelos MBSE em Artigos

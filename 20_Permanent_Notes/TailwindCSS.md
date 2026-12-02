@@ -1,9 +1,10 @@
 ---
 title: TailwindCSS
-type: permanent
+type: concept
 tags: [css, frontend, styling]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🎨 TailwindCSS

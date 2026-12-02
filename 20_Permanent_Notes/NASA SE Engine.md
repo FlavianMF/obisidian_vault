@@ -4,6 +4,7 @@ type: concept
 tags: [systems-engineering, nasa, processes, engine]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # ⚙️ NASA Systems Engineering Engine

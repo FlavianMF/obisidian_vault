@@ -4,6 +4,7 @@ type: trap
 tags: [figma, figjam, chrome, cdp, wsl, screenshot, headless]
 created: 2026-09-28
 provenance: residencia_00
+confidence: low
 ---
 
 # Print de Board Figma Logado via Chrome WSLg + CDP

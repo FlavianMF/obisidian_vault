@@ -5,6 +5,7 @@ tags: [benchmark, metrics, evaluation, llm, methodology, research]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Benchmark Sem Baseline Degenerado Não Diz Quanto do Score é Capacidade

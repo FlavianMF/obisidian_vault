@@ -5,6 +5,7 @@ tags: [eclipse, ease, rcp, capella, python4capella, headless, commandline]
 created: 2026-08-12
 provenance: capella_mcp
 project: capella_mcp
+confidence: low
 ---
 
 # Eclipse RCP Headless - workspace:// URLs Exigem Projeto Importado via -import

@@ -4,6 +4,7 @@ type: concept
 tags: [ai, explainability, systems-engineering]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # XAI (Explainable AI - IA Explicável)

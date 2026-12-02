@@ -4,6 +4,7 @@ type: concept
 tags: [systems-engineering, semp, nasa, processes, technical-management]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # ⚙️ Detalhamento dos Processos Técnicos no SEMP

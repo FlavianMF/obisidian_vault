@@ -5,6 +5,7 @@ tags: [ai-agent, cli, harness, agent-architecture, tui, llm]
 created: 2026-09-08
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # opencode

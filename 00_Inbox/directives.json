@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dir-1794308499392",
+    "text": "Verificar modelo de voz Kokoro TTS",
+    "tier": "L3",
+    "done": false,
+    "filename": ""
+  },
+  {
+    "id": "inbox-1",
+    "text": "Release por Conventional Commits falha sem tag v* base",
+    "tier": "L2",
+    "done": false,
+    "filename": "4db7729a-release-por-conventional-commits-falha-sem-tag-v-base.md"
+  },
+  {
+    "id": "inbox-2",
+    "text": "git describe com duas tags no mesmo commit é ambíguo em teste",
+    "tier": "L1",
+    "done": false,
+    "filename": "1de342c0-git-describe-com-duas-tags-no-mesmo-commit-e-ambiguo-em-test.md"
+  },
+  {
+    "id": "inbox-3",
+    "text": "traycer agent profile-rate-limits falha às vezes com Missing X server",
+    "tier": "L3",
+    "done": false,
+    "filename": "6a378fab-traycer-agent-profile-rate-limits-falha-as-vezes-com-missing.md"
+  }
+]

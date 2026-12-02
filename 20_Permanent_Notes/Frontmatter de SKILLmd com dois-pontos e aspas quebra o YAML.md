@@ -1,12 +1,14 @@
 ---
 title: "Frontmatter de SKILL.md com dois-pontos e aspas quebra o YAML"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [yaml, skill, agent]
 source_inbox: "e310617f-frontmatter-de-skill-md-com-dois-pontos-e-aspas-quebra-o-yam.md"
 tier: "L2"
 score: 0.73
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Frontmatter de SKILL.md com dois-pontos e aspas quebra o YAML

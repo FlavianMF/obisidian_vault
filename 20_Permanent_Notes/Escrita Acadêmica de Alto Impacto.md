@@ -4,6 +4,7 @@ type: pattern
 tags: [academic-writing, engineering, excellence, research]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 📝 Escrita Acadêmica de Alto Impacto

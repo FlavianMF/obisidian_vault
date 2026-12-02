@@ -5,6 +5,7 @@ tags: [presentation, ui, css, honesty, documentation, demo]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Reproduzir a UI com o CSS Real do Produto Quando Não Há Screenshot

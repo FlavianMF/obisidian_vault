@@ -5,6 +5,7 @@ tags: [project-planning, dev-workflow, worktree, acceptance-criteria, project-me
 created: 2026-09-11
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Plano de Fase em Etapas Mescláveis

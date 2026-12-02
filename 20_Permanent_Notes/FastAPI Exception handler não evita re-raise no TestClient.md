@@ -1,12 +1,14 @@
 ---
 title: "FastAPI Exception handler não evita re-raise no TestClient"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [fastapi, exception_handler, testclient]
 source_inbox: "1d647861-fastapi-exception-handler-nao-evita-re-raise-no-testclient.md"
 tier: "L2"
 score: 0.745
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # FastAPI Exception handler não evita re-raise no TestClient

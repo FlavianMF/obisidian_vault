@@ -5,6 +5,7 @@ tags: [security, audit, agent-architecture, provenance, mbse]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Proveniência como Dado de Primeira Classe

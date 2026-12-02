@@ -1,9 +1,10 @@
 ---
 title: JSONB
-type: permanent
+type: concept
 tags: [database, postgresql, json]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 📄 JSONB

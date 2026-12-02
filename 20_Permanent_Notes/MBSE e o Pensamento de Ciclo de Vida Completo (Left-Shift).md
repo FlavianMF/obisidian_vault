@@ -4,6 +4,7 @@ type: concept
 tags: [mbse, systems-engineering, lifecycle, ideation, risk-management]
 created: 2026-05-21
 provenance: unknown
+confidence: low
 ---
 
 # 🔄 MBSE e o Pensamento de Ciclo de Vida Completo

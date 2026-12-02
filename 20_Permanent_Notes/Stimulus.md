@@ -1,9 +1,10 @@
 ---
 title: Stimulus
-type: permanent
+type: concept
 tags: [hotwire, stimulus, frontend]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # ⚡ Stimulus

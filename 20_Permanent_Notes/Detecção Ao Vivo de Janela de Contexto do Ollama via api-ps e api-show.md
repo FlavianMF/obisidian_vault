@@ -5,6 +5,7 @@ tags: [ollama, llm, context-window, openai-compatible, api-design]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Detecção Ao Vivo de Janela de Contexto do Ollama via api-ps e api-show

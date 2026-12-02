@@ -1,9 +1,10 @@
 ---
 title: Hotwire
-type: permanent
+type: concept
 tags: [hotwire, frontend, rails]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🔥 Hotwire

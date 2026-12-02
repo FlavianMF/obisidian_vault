@@ -5,6 +5,7 @@ tags: [github-actions, ci-cd, release-automation, git]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Automação de Release - Tag e Build Têm Que Estar no Mesmo Job

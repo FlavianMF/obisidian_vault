@@ -5,6 +5,7 @@ tags: [impeccable, design, frontend, claude-code, skills, agentic-ai]
 created: 2026-09-20
 provenance: impeccable
 verified: 2026-09-20 via instalação local (SKILL.md version 4.3.1, engine 0.1.5 linux-x64) + impeccable.style/docs + github pbakaus/impeccable
+confidence: low
 ---
 
 # Impeccable

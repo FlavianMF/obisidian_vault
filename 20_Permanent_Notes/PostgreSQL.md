@@ -1,9 +1,10 @@
 ---
 title: PostgreSQL
-type: permanent
+type: concept
 tags: [database, sql]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # 🐘 PostgreSQL

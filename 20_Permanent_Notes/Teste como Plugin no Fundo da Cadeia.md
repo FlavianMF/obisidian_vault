@@ -5,6 +5,7 @@ tags: [testing, mocking, agent-architecture, plugin-api]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Teste como Plugin no Fundo da Cadeia

@@ -5,6 +5,7 @@ project: hermes_validator
 tags: [education, automation, grading, rubric]
 created: 2026-05-21
 provenance: hermes_validator
+confidence: low
 ---
 
 # Validação Acadêmica Automatizada

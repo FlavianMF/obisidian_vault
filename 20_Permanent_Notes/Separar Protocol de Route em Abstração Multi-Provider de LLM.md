@@ -5,6 +5,7 @@ tags: [llm, multi-provider, adapter-pattern, api-design, architecture]
 created: 2026-09-08
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Separar Protocol de Route em Abstração Multi-Provider de LLM

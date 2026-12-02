@@ -4,6 +4,7 @@ type: pattern
 tags: [agentic-ai, knowledge-management, citation, academic]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # Skill: Ingestão de Notas de Literatura

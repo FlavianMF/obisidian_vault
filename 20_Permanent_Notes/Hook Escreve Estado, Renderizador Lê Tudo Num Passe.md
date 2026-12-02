@@ -4,6 +4,7 @@ type: pattern
 tags: [tmux, claude-code, hooks, status-line, shell]
 created: 2026-09-18
 provenance: tmux-claude-monitor
+confidence: low
 ---
 
 # Hook Escreve Estado, Renderizador Lê Tudo Num Passe

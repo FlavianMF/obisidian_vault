@@ -4,6 +4,7 @@ type: pattern
 tags: [chrome, cdp, xvfb, vnc, x11vnc, figma, headless, ssh]
 created: 2026-10-01
 provenance: residencia_cariri_projects
+confidence: low
 ---
 
 # Chrome Headed sem Display - Xvfb + x11vnc + CDP

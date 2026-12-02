@@ -5,6 +5,7 @@ tags: [financas-pessoais, dados, csv, serie-temporal, analise, armadilha]
 created: 2026-09-19
 provenance: budget_report
 verified: 2026-09-19 via export CSV jun-set/2026
+confidence: low
 ---
 
 # Data de Lançamento em App Financeiro Não é Data da Compra

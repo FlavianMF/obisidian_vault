@@ -4,6 +4,7 @@ type: trap
 tags: [git, submodule, ssh, github-cli, second-brain-sync]
 created: 2026-08-09
 provenance: projetos_claude
+confidence: low
 ---
 
 # Submodule HTTPS Remote Herda Conta gh Errada

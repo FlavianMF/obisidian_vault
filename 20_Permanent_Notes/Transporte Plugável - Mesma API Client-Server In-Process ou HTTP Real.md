@@ -5,6 +5,7 @@ tags: [architecture, client-server, transport, api-design, embedding]
 created: 2026-09-08
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Transporte Plugável - Mesma API Client-Server In-Process ou HTTP Real

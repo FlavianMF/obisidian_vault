@@ -4,6 +4,7 @@ type: concept
 tags: [systems-engineering, simulation, digital-twin]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # Digital Twin (Gêmeo Digital)

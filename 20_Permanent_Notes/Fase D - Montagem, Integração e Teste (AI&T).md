@@ -4,6 +4,7 @@ type: concept
 tags: [nasa-se, lifecycle, integration, validation, verification]
 created: 2026-05-21
 provenance: NASA SE Handbook / INCOSE
+confidence: low
 ---
 
 # Fase D - Montagem, Integração e Teste (AI&T)

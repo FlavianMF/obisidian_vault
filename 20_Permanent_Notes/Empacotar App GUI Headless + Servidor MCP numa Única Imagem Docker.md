@@ -4,6 +4,7 @@ type: pattern
 tags: [docker, mcp, xvfb, headless, packaging]
 created: 2026-08-11
 provenance: capella_mcp
+confidence: low
 ---
 
 # Empacotar App GUI Headless + Servidor MCP numa Única Imagem Docker

@@ -5,6 +5,7 @@ tags: [project-methodology, rfc, prd, documentation, agentic-ai, traceability, d
 created: 2026-09-11
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Cadeia de Artefatos de Projeto - Intenção, RFC, Plano de Fase

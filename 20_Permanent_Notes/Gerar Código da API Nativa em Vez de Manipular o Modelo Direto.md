@@ -5,6 +5,7 @@ tags: [llm, code-generation, cad, mbse, capella, architecture, agentic-ai]
 created: 2026-09-17
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Gerar Código da API Nativa em Vez de Manipular o Modelo Direto

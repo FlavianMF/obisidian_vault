@@ -1,12 +1,14 @@
 ---
 title: "CLAUDE_CODE_EFFORT_LEVEL anula effort de subagentes"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [claudie, code, effort, subagentes]
 source_inbox: "6e06b617-claude-code-effort-level-anula-effort-de-subagentes.md"
 tier: "L2"
 score: 0.789
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # CLAUDE_CODE_EFFORT_LEVEL anula effort de subagentes

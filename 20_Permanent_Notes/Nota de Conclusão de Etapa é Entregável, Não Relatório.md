@@ -5,6 +5,7 @@ tags: [documentation, definition-of-done, dev-workflow, traceability, project-me
 created: 2026-09-11
 provenance: orbita-platform
 project: orbita-platform
+confidence: low
 ---
 
 # Nota de Conclusão de Etapa é Entregável, Não Relatório

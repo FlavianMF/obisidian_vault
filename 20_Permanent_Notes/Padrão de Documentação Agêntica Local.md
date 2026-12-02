@@ -4,6 +4,7 @@ type: pattern
 tags: [agentic-ai, documentation, automation, second-brain]
 created: 2026-05-21
 provenance: manual
+confidence: low
 ---
 
 # Padrão de Documentação Agêntica Local

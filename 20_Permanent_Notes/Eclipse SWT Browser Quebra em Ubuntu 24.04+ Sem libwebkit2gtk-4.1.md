@@ -5,6 +5,7 @@ tags: [eclipse, swt, rcp, gtk, webkit, ubuntu, linux]
 created: 2026-08-13
 provenance: capella_mcp
 project: capella_mcp
+confidence: low
 ---
 
 # Eclipse SWT Browser Quebra em Ubuntu 24.04+ Sem libwebkit2gtk-4.1

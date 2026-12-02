@@ -100,3 +100,16 @@ Notas enriquecidas (seção Atualização):
 - Atualizado: `00_META/projects/manifest.yaml` (11 projetos ativos, separando `secretario_projetos`, `dotfiles` e `obsidian_vault`)
 - Criados/atualizados em `40_Projects/`: `dotfiles.md`, `outlet_promo.md`, `obsidian_vault.md`, `effortless.md`, `jev-workflow.md`, `projetos_pesquisa.md`, `harness2.md`, `llm-boost.md`, `projetos_router.md`, `secretario_projetos.md`, `flows_editor.md`, além de status em `hermes_docker.md`, `ollama-8gb-configs.md`, `birthday_counter - Engenharia e Arquitetura.md`, `Palestra_SE_Business.md`, `MB-249 - Guia de Estudo.md` e `Mestrado_ITA/Direcao_Tese_e_Carreira.md`
 - Criado: `30_MOCs/Painel de Projetos.md`
+
+
+## [2026-11-20 15:21] organizacao | Adiciona projetos herdr e hardr-project ao sb projects e Painel de Projetos
+
+- Criados checkouts locais em `/home/flv/herdr` e `/home/flv/hardr-project` (branch `master`)
+- Atualizado: `00_META/projects/manifest.yaml` (adicionados `herdr` e `hardr-project`)
+- Criados: `40_Projects/herdr.md` e `40_Projects/hardr-project.md` (`P1`, `execucao`)
+- Atualizado: `30_MOCs/Painel de Projetos.md`
+
+## [2026-11-23 14:14] organizacao | Registra incidente de WSL2 montando disco read-only por ext4 corrompido no vhdx
+
+- Criado: `20_Permanent_Notes/WSL2 monta disco como read-only por ext4 corrompido no vhdx - fsck via --mount --bare resolve.md`
+- Atualizado: `30_MOCs/Tecnologias Web.md` (nova seção "🐧 Infra / WSL")

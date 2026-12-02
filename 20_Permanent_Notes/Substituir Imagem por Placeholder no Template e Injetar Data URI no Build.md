@@ -5,6 +5,7 @@ tags: [agentic-ai, build, data-uri, artifact, context-window, html]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Substituir Imagem por Placeholder no Template e Injetar Data URI no Build

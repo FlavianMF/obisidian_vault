@@ -6,6 +6,7 @@ created: 2026-09-17
 provenance: correcoes_docs_tcc
 project: correcoes_docs_tcc
 verified: 2026-09-17 via git log de docs/playbook.md e grep de citações nas 16 avaliações
+confidence: low
 ---
 
 # O Catálogo de Armadilhas Para de Crescer Antes do Aprendizado Parar

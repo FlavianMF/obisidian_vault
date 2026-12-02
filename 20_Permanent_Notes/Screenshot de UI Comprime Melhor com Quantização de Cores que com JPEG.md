@@ -5,6 +5,7 @@ tags: [imagemagick, images, optimization, screenshots, artifact, data-uri]
 created: 2026-09-11
 provenance: projetos_ita
 project: projetos_ita
+confidence: low
 ---
 
 # Screenshot de UI Comprime Melhor com Quantização de Cores que com JPEG

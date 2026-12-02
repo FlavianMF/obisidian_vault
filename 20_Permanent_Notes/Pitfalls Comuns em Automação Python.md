@@ -4,6 +4,7 @@ type: pattern
 tags: [python, programming, bug-trap]
 created: 2026-05-22
 provenance: hermes_validator
+confidence: low
 ---
 
 # 🛑 Pitfalls Comuns em Automação Python
@@ -42,4 +43,3 @@ Implementar uma [[Arquitetura de Diretórios para Pipelines de Validação]] com
 ## 🖇️ Conexões
 - [[Engenharia de Sistemas Agêntica]]
 - [[Arquitetura de Diretórios para Pipelines de Validação]]
-

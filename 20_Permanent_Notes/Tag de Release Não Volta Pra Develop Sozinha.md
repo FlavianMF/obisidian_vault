@@ -5,6 +5,7 @@ tags: [git, release, versioning, ci-cd, tags, dev-workflow]
 created: 2026-09-02
 provenance: capella_llm_window
 project: capella_llm_window
+confidence: low
 ---
 
 # Tag de Release Não Volta Pra Develop Sozinha

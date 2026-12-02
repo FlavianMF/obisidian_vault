@@ -5,6 +5,7 @@ project: hermes_docker
 tags: [docker, ubuntu, infrastructure]
 created: 2026-05-21
 provenance: hermes_docker
+confidence: low
 ---
 
 # Setup de Infraestrutura Hermes Docker

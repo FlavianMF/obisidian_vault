@@ -1,12 +1,14 @@
 ---
 title: "Lixo de saída do Bash vem de leitura deliberada, não de teste ou build"
-type: permanent
+type: concept
 created: 2026-11-10
 moc: "Design de Interface com Agente"
 tags: [bash, leitura, disciplina, alavanca]
 source_inbox: "6fda3ec5-lixo-de-saida-do-bash-vem-de-leitura-deliberada-nao-de-teste.md"
 tier: "L3"
 score: 0.787
+provenance: sb-nightly-triage
+confidence: low
 ---
 
 # Lixo de saída do Bash vem de leitura deliberada, não de teste ou build
