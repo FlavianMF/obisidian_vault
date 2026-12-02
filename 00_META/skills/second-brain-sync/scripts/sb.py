@@ -709,6 +709,8 @@ def run_projects(args, vault: Path) -> int:
                 fase=args.fase,
                 prioridade=args.prioridade,
                 status=args.status,
+                harness=args.harness,
+                model=args.model,
             )
         if args.action == "activity":
             import projects_state
@@ -944,6 +946,8 @@ def build_parser(command: str | None = None) -> argparse.ArgumentParser:
     p_up.add_argument("--fase", default=None)
     p_up.add_argument("--prioridade", choices=("P1", "P2", "P3"), default=None)
     p_up.add_argument("--status", choices=sorted(STATUSES), default=None)
+    p_up.add_argument("--harness", default=None)
+    p_up.add_argument("--model", default=None)
 
     p_act = proj_act.add_parser("activity", parents=[common], help="manage implementer activity state")
     p_act_sub = p_act.add_subparsers(dest="activity_action", required=True)

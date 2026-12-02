@@ -135,6 +135,17 @@ class ManifestTableTest(unittest.TestCase):
         self.assertNotIn(".claude/PRPs/plans/x.plan.md", paths())
         self.assertIn("20_Permanent_Notes/n1.md", paths())
 
+    def test_inbox_drafts_are_excluded_from_by_type_manifests(self):
+        (self.vault / "00_Inbox").mkdir()
+        (self.vault / "00_Inbox" / "draft.md").write_text(
+            "---\ntitle: Rascunho\ntype: trap\ntags: [x]\ncreated: 2026-11-09\nconfidence: low\n---\n\nTexto.\n",
+            encoding="utf-8",
+        )
+        rows = [r["path"] for rows in gm.collect_rows(self.vault).values() for r in rows]
+        self.assertNotIn("00_Inbox/draft.md", rows)
+        files = gm.build_manifest_files(self.vault)
+        self.assertIn("| 00_Inbox | 1 |", files["INDEX.md"])
+
 
 if __name__ == "__main__":
     unittest.main()

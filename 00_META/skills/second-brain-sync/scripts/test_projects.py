@@ -9,9 +9,11 @@ from projects import load_manifest, load_registry, validate, MissingDependency, 
 
 def make_vault(tmp_dir):
     vault = Path(tmp_dir)
+    checkout_dir = vault / "_checkout"
+    checkout_dir.mkdir(parents=True, exist_ok=True)
     m_dir = vault / "00_META/projects"
     m_dir.mkdir(parents=True, exist_ok=True)
-    (m_dir / "manifest.yaml").write_text("""
+    (m_dir / "manifest.yaml").write_text(f"""
 version: 1
 limits:
   quota_min_free_pct: 30
@@ -24,7 +26,7 @@ projects:
   - slug: outlet_promo
     note: 40_Projects/outlet_promo.md
     repo: git@github.com:FlavianMF/outlet_promo.git
-    checkout: ~/projetos_apps/outlet_promo
+    checkout: {checkout_dir}
     branch: master
     setup: ["flutter pub get"]
     test: "make test"
@@ -427,6 +429,19 @@ projects:
                 self.assertIn("prioridade: P2", note_text)
                 mock_sync.assert_called_once_with(
                     vault, ["40_Projects/outlet_promo.md"],
+                    verdict="absorb", message="update project outlet_promo"
+                )
+
+    def test_cli_update_harness_and_model(self):
+        with TemporaryDirectory() as tmp_dir:
+            vault = make_vault(tmp_dir)
+            with patch("projects.sync_vault", return_value=True) as mock_sync:
+                res = projects.cli_update(vault, "outlet_promo", harness="agy", model="")
+                self.assertEqual(res, 0)
+                manifest_text = (vault / "00_META/projects/manifest.yaml").read_text(encoding="utf-8")
+                self.assertIn("harness: agy", manifest_text)
+                mock_sync.assert_called_once_with(
+                    vault, ["40_Projects/outlet_promo.md", "00_META/projects/manifest.yaml"],
                     verdict="absorb", message="update project outlet_promo"
                 )
 

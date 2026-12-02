@@ -455,6 +455,8 @@ def cli_update(
     fase: str | None = None,
     prioridade: str | None = None,
     status: str | None = None,
+    harness: str | None = None,
+    model: str | None = None,
 ) -> int:
     try:
         manifest = load_manifest(vault)
@@ -472,6 +474,28 @@ def cli_update(
     if not note_path.exists():
         sys.stderr.write(f"sb projects update: note `{note_rel}` not found\n")
         return 1
+
+    manifest_rel = "00_META/projects/manifest.yaml"
+    manifest_path = vault / manifest_rel
+    update_manifest = harness is not None or model is not None
+    manifest_backup: bytes | None = None
+
+    if update_manifest:
+        try:
+            import yaml
+        except ImportError as exc:
+            raise MissingDependency("PyYAML is required for projects update --harness/--model") from exc
+        manifest_backup = manifest_path.read_bytes()
+        manifest_raw = yaml.safe_load(manifest_backup.decode("utf-8")) or {}
+        raw_entry = next((p for p in manifest_raw.get("projects", []) if p.get("slug") == slug), None)
+        if not raw_entry:
+            sys.stderr.write(f"sb projects update: project `{slug}` not found in raw manifest\n")
+            return 1
+        if harness is not None:
+            raw_entry["harness"] = harness.strip() or "claude"
+        if model is not None:
+            raw_entry["model"] = model.strip()
+        manifest_path.write_text(yaml.safe_dump(manifest_raw, sort_keys=False), encoding="utf-8")
 
     note_backup = note_path.read_bytes()
     data, order, body = frontmatter.read_note(note_path)
@@ -506,10 +530,15 @@ def cli_update(
             if i.severity == ERROR:
                 sys.stderr.write(f"  {i.path}: {i.detail}\n")
         note_path.write_bytes(note_backup)
+        if manifest_backup is not None:
+            manifest_path.write_bytes(manifest_backup)
         return 1
 
-    ok = sync_vault(vault, [note_rel], verdict="absorb", message=f"update project {slug}")
+    synced_paths = [note_rel, manifest_rel] if update_manifest else [note_rel]
+    ok = sync_vault(vault, synced_paths, verdict="absorb", message=f"update project {slug}")
     if not ok:
         note_path.write_bytes(note_backup)
+        if manifest_backup is not None:
+            manifest_path.write_bytes(manifest_backup)
         return 1
     return 0

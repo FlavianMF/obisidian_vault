@@ -456,8 +456,14 @@ class RecurrenceTest(RecurrenceFixture):
         self.assertEqual(self.objs()[0]["sessions"], 1)
 
 
-ODD = [b"\xff\xfe bad", b"", b'{"id":"zz","ts":"2026-10-20T00:00:00+00:00","kind":"trap","title":"crlf"}\r',
-       "linha ilegivel \u2028 com separador".encode(), b"ultima sem quebra"]
+_RECENT_TS = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).isoformat()
+ODD = [
+    b"\xff\xfe bad",
+    b"",
+    f'{{"id":"zz","ts":"{_RECENT_TS}","kind":"trap","title":"crlf"}}\r'.encode(),
+    "linha ilegivel \u2028 com separador".encode(),
+    b"ultima sem quebra",
+]
 
 
 class ByteExactTest(RecurrenceFixture):

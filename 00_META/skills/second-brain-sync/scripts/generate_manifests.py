@@ -40,6 +40,7 @@ from lib import frontmatter  # noqa: E402
 
 MANIFEST_DIR_NAME = "00_META/manifests"
 SKILL_DIR_NAME = "00_META/skills"
+INBOX_DIR_NAME = "00_Inbox"
 SHARD_THRESHOLD = 150
 MANIFEST_COLUMNS = ("path", "title", "tags", "created", "provenance", "confidence", "seen_in", "summary")
 SHARD_SUFFIX = re.compile(r"_(?:\d{4}H[12]|unknown)(?:-\d+)?$")
@@ -161,6 +162,8 @@ def iter_notes(vault_root: Path):
 def collect_rows(vault_root: Path) -> dict[str, list[dict[str, str]]]:
     by_type: dict[str, list[dict[str, str]]] = {}
     for path, rel in iter_notes(vault_root):
+        if rel.parts and rel.parts[0] == INBOX_DIR_NAME:
+            continue
         if path.stat().st_size == 0:
             continue
         data, _, body = frontmatter.read_note(path)

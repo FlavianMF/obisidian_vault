@@ -30,6 +30,9 @@ MAX_CANDIDATES = 3
 SKIP_PATH = re.compile(
     r"(^|/)(secrets|\.ssh|\.aws|\.gnupg)(/|$)|(^|/)\.env[^/]*$"
     r"|ecc-observer-analysis|(^|/)\.observer-tmp(/|$)"  # the ECC observer's own temp files: 63 of 141 candidates were noise
+    r"|(^|/)\.local/state/second-brain(/|$)"
+    r"|\.(png|jpe?g|webp|gif|svg|ico|pdf|sqlite3?|db|woff2?|ttf|mp3|mp4|wav)$",
+    re.IGNORECASE,
 )
 SAFE_SESSION = candidates.SAFE_SESSION
 

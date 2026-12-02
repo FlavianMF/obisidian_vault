@@ -133,6 +133,8 @@ def build_index(vault_root: Path, db_path: Path | None = None) -> int:
     try:
         conn.execute(SCHEMA)
         for path, rel in gm.iter_notes(vault_root):
+            if rel.parts and rel.parts[0] == gm.INBOX_DIR_NAME:
+                continue
             try:
                 if path.stat().st_size == 0:
                     continue

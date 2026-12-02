@@ -99,6 +99,16 @@ class BuildIndexTest(IndexFixture):
         gm.write_manifests(self.vault)
         self.assertEqual(len(vi.search_fts("subagentes", self.db)), 2)
 
+    def test_inbox_drafts_are_excluded_from_index(self):
+        (self.vault / "00_Inbox").mkdir()
+        (self.vault / "00_Inbox" / "draft.md").write_text(
+            "---\ntitle: Rascunho Subagentes\ntype: trap\ntags: [a]\ncreated: 2026-11-09\n---\n\nSubagentes rascunho.\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(self.corpus(), 4)
+        hits = vi.search_fts("rascunho", self.db)
+        self.assertEqual(hits, [])
+
     def test_write_manifests_does_not_build_it_when_disabled(self):
         self.note("A")
         with mock.patch.dict(os.environ, {"SECOND_BRAIN_INDEX": "0"}):

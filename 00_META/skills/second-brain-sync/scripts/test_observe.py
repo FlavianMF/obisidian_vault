@@ -55,7 +55,12 @@ class RecordTest(ObserveFixture):
         self.assertFalse(observe.log_path(self.state, "s1").exists())
 
     def test_the_ecc_observer_temp_files_are_skipped(self):
-        for path in ("/tmp/ecc-observer-analysis.jsonl.QT9hkj", "/home/u/proj/.observer-tmp/x.json"):
+        for path in (
+            "/tmp/ecc-observer-analysis.jsonl.QT9hkj",
+            "/home/u/proj/.observer-tmp/x.json",
+            "/repo/shot-dark.png",
+            "/home/u/.local/state/second-brain/queue.jsonl",
+        ):
             with self.subTest(path):
                 self.assertFalse(observe.record(self.state, payload(path=path)))
         self.assertTrue(observe.record(self.state, payload(path="/repo/observer_notes.md")))
