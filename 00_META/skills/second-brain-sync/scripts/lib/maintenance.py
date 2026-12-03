@@ -137,7 +137,23 @@ def run_llm_batch_one(
             env={**os.environ, **(env or {})},
             check=False,
         )
-        # Accept either `<job_id>.json` (`{"text": ...}` / `{"content": ...}` / `{"output": ...}`) or `<job_id>.txt`/`.md`.
+        # Real bin/llm-batch writes `<out_dir>/<job_id>/{SUCCESS|FAILED,raw_output.txt,output.txt}`.
+        job_dir = out_dir / job_id
+        if job_dir.is_dir():
+            failed_file = job_dir / "FAILED"
+            if failed_file.is_file():
+                err = failed_file.read_text(encoding="utf-8", errors="replace").strip()
+                return False, err or "llm-batch-failed"
+            if (job_dir / "SUCCESS").is_file():
+                for fname in ("raw_output.txt", "output.txt"):
+                    fpath = job_dir / fname
+                    if fpath.is_file():
+                        cleaned = strip_llm_wrappers(fpath.read_text(encoding="utf-8", errors="replace"))
+                        if cleaned:
+                            return True, cleaned
+                return False, "empty-llm-output"
+
+        # Also accept flat test-stub outputs `<job_id>.json|md|txt`.
         for candidate_name in (f"{job_id}.json", f"{job_id}.md", f"{job_id}.txt"):
             cand_path = out_dir / candidate_name
             if not cand_path.is_file():

@@ -21,7 +21,7 @@ import generate_manifests as gm  # noqa: E402
 import sb  # noqa: E402
 import vault_index  # noqa: E402
 import vault_sync  # noqa: E402
-from lib import frontmatter, jev_client, jev_denylist, log_rotate  # noqa: E402
+from lib import frontmatter, jev_client, jev_denylist, log_rotate, maintenance  # noqa: E402
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -137,6 +137,33 @@ class DenylistAndRotateTest(unittest.TestCase):
             self.assertTrue(log.is_file())
             self.assertTrue((Path(tmp) / "maintenance.1.jsonl.gz").is_file())
             self.assertEqual(log.stat().st_mode & 0o777, 0o600)
+
+    def test_run_llm_batch_one_supports_subdir_layout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_bin = Path(tmp) / "llm-batch"
+            fake_bin.write_text(
+                "#!/usr/bin/env python3\n"
+                "import json, sys\nfrom pathlib import Path\n"
+                "args = sys.argv[1:]\n"
+                "qdir = Path(args[args.index('--queue-dir') + 1])\n"
+                "odir = Path(args[args.index('--out-dir') + 1])\n"
+                "for j in qdir.glob('*.json'):\n"
+                "    jid = json.loads(j.read_text())['id']\n"
+                "    d = odir / jid\n"
+                "    d.mkdir(parents=True, exist_ok=True)\n"
+                "    (d / 'raw_output.txt').write_text('<think>x</think>Real output\\n', encoding='utf-8')\n"
+                "    (d / 'SUCCESS').write_text('OK\\n', encoding='utf-8')\n",
+                encoding="utf-8",
+            )
+            fake_bin.chmod(0o755)
+            ok, out = maintenance.run_llm_batch_one(
+                job_id="j1",
+                system_prompt="sys",
+                user_prompt="usr",
+                env={"LLM_BATCH_BIN": str(fake_bin)},
+            )
+            self.assertTrue(ok)
+            self.assertEqual(out, "Real output")
 
 
 class JevClientTest(unittest.TestCase):
