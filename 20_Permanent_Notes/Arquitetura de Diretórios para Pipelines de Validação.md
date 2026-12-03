@@ -6,6 +6,7 @@ tags: [architecture, organization, data-pipeline, best-practices]
 created: 2026-05-22
 provenance: hermes_validator
 confidence: low
+verified: 2026-12-03 via garden-review (princípio atemporal)
 ---
 
 # 📂 Arquitetura de Diretórios para Pipelines de Validação

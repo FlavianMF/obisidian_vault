@@ -63,4 +63,4 @@ Mount volta a `rw`.
 
 ## Conexões
 - [[pageReportingfalse no wslconfig impede o WSL2 de devolver RAM ao Windows]]
-- [[WSL mirrored: app do Windows ocupa porta do Supabase local]]
+- [[WSL mirrored app do Windows ocupa porta do Supabase local|WSL mirrored: app do Windows ocupa porta do Supabase local]]

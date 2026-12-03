@@ -5,6 +5,7 @@ tags: [academic-writing, methodology, imrad, structure]
 created: 2026-05-21
 provenance: manual
 confidence: low
+verified: 2026-12-03 via garden-review (princípio atemporal)
 ---
 
 # 🏗️ Estrutura de Artigos Científicos (IMRaD)

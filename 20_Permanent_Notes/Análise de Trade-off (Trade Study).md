@@ -5,6 +5,7 @@ tags: [decision-making, trade-off, systems-engineering, optimization]
 created: 2026-05-21
 provenance: unknown
 confidence: low
+verified: 2026-12-03 via garden-review (princípio atemporal)
 ---
 
 # Análise de Trade-off (Trade Study)
