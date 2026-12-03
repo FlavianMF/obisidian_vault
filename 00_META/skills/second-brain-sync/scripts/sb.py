@@ -9,7 +9,7 @@ single writer and delegates every guard to vault_sync.py.
   sb search [-k N] [--json] [--reindex] <query>
                             BM25 over the SQLite FTS5 index (00_META/manifests/index.sqlite, built by generate_manifests.py;
                             --reindex rebuilds it); without the index, the L1 ranker (vault_rank.sh). Same TSV columns;
-                            --json prints a list of {path, title, type, summary, coverage, confidence, score, terms}
+                            --json prints a list of {path, title, type, summary, coverage, confidence, score, terms} (plus optional 1-hop neighbors)
   sb candidate add|list|prune
                             queue of note candidates (local state, 30-day TTL); never writes the vault
   sb observe record|summarize
@@ -409,13 +409,29 @@ def fts_search(vault: Path, query: str, k: int, as_json: bool, reindex: bool) ->
         elif not db.is_file():
             return False
         hits = vault_index.search_fts(query, db, k)
+        neighbors = vault_index.search_neighbors(hits, db, limit=2)
     except Exception:  # noqa: BLE001 - no FTS5, corrupt or unreadable index: the grep/awk ranker still answers
         return False
     if as_json:
-        json.dump([{f: hit[f] for f in SEARCH_FIELDS} for hit in hits], sys.stdout, ensure_ascii=False, indent=2)
+        by_via: dict[str, list[dict]] = {}
+        for neighbor in neighbors:
+            by_via.setdefault(neighbor["via"], []).append({
+                "path": neighbor["path"],
+                "title": neighbor["title"],
+                "type": neighbor["type"],
+                "confidence": neighbor["confidence"],
+                "weight": neighbor["weight"],
+            })
+        payload = []
+        for hit in hits:
+            item = {f: hit[f] for f in SEARCH_FIELDS}
+            if hit["path"] in by_via:
+                item["neighbors"] = by_via[hit["path"]]
+            payload.append(item)
+        json.dump(payload, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")
     else:
-        sys.stdout.write(vault_index.format_tsv(hits))
+        sys.stdout.write(vault_index.format_tsv(hits) + vault_index.format_neighbors_tsv(neighbors))
     return True
 
 

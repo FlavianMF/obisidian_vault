@@ -336,10 +336,73 @@ def search_fts(query: str, db_path: Path, limit: int = 10, *, include_inactive: 
     return hits
 
 
+def search_neighbors(
+    hits: list[dict],
+    db_path: Path,
+    limit: int = 2,
+    min_weight: float = 0.50,
+) -> list[dict]:
+    """Return up to `limit` active 1-hop note_edges neighbors for `hits` (titles/paths only)."""
+    hit_paths = list(dict.fromkeys(h["path"] for h in hits if h.get("path")))
+    if not hit_paths or limit <= 0:
+        return []
+    db_path = Path(db_path)
+    if not db_path.is_file():
+        return []
+    placeholders = ",".join("?" for _ in hit_paths)
+    sql = (
+        "SELECT e.source_path AS via, e.target_path AS path, e.weight, n.title, n.type, n.confidence "
+        "FROM note_edges e "
+        "JOIN notes_fts n ON n.path = e.target_path "
+        f"WHERE e.source_path IN ({placeholders}) "
+        f"AND e.target_path NOT IN ({placeholders}) "
+        "AND e.weight >= ? "
+        "AND n.status NOT IN ('archived', 'superseded') "
+        "ORDER BY e.weight DESC, e.target_path ASC"
+    )
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+    except sqlite3.Error:
+        return []
+    try:
+        rows = conn.execute(sql, (*hit_paths, *hit_paths, float(min_weight))).fetchall()
+    except sqlite3.Error:
+        return []
+    finally:
+        conn.close()
+    neighbors: list[dict] = []
+    seen_targets: set[str] = set()
+    for row in rows:
+        path = row["path"]
+        if path in seen_targets:
+            continue
+        seen_targets.add(path)
+        neighbors.append({
+            "path": path,
+            "title": row["title"],
+            "type": row["type"],
+            "confidence": row["confidence"],
+            "via": row["via"],
+            "weight": round(float(row["weight"]), 3),
+        })
+        if len(neighbors) >= limit:
+            break
+    return neighbors
+
+
 def format_tsv(hits: list[dict]) -> str:
     """Same columns as vault_rank.sh without -n: score, path, title, coverage, confidence."""
     return "".join(
         f"{h['score']:.3f}\t{h['path']}\t{h['title']}\t{h['coverage']:.3f}\t{h['confidence']}\n" for h in hits
+    )
+
+
+def format_neighbors_tsv(neighbors: list[dict]) -> str:
+    """Comment-prefixed 1-hop neighbor hints for human/CLI search output."""
+    return "".join(
+        f"# 1-hop\t{n['weight']:.3f}\t{n['path']}\t{n['title']}\t{n['confidence']}\tvia {n['via']}\n"
+        for n in neighbors
     )
 
 

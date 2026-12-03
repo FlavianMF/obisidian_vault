@@ -191,6 +191,32 @@ class SearchFtsTest(IndexFixture):
         with self.assertRaises(sqlite3.Error):
             vi.search_fts("x", self.vault / "nope.sqlite")
 
+    def test_search_neighbors_filters_and_dedups(self):
+        sup = self.note("Superseded", title="Superseded", body="Antiga.\n")
+        sup.write_text(sup.read_text(encoding="utf-8").replace("created: 2026-10-01\n", "created: 2026-10-01\nstatus: superseded\n"), encoding="utf-8")
+        vi.build_index(self.vault)
+        with sqlite3.connect(self.db) as conn:
+            conn.executemany(
+                "INSERT INTO note_edges(source_path, target_path, weight, coactivations, is_explicit, last_traversed, created_at) "
+                "VALUES (?, ?, ?, 1, 0, 1, 1)",
+                [
+                    ("20_Permanent_Notes/Subagentes Gastam Contexto.md", "20_Permanent_Notes/Contexto de Agentes.md", 0.90),
+                    ("20_Permanent_Notes/Subagentes Gastam Contexto.md", "20_Permanent_Notes/Receita de Pão.md", 0.55),
+                    ("20_Permanent_Notes/Contexto de Agentes.md", "20_Permanent_Notes/Receita de Pão.md", 0.75),
+                    ("20_Permanent_Notes/Subagentes Gastam Contexto.md", "20_Permanent_Notes/Anotacao Qualquer.md", 0.40),
+                    ("20_Permanent_Notes/Subagentes Gastam Contexto.md", "20_Permanent_Notes/Superseded.md", 0.95),
+                ],
+            )
+            conn.commit()
+        hits = [
+            {"path": "20_Permanent_Notes/Subagentes Gastam Contexto.md"},
+            {"path": "20_Permanent_Notes/Contexto de Agentes.md"},
+        ]
+        neighbors = vi.search_neighbors(hits, self.db, limit=2)
+        self.assertEqual(len(neighbors), 1)
+        self.assertEqual(neighbors[0]["path"], "20_Permanent_Notes/Receita de Pão.md")
+        self.assertEqual((neighbors[0]["via"], neighbors[0]["weight"]), ("20_Permanent_Notes/Contexto de Agentes.md", 0.75))
+
     def test_build_match_quotes_everything(self):
         self.assertEqual(vi.build_match('foo"bar'), '"foo"* AND "bar"*')
         self.assertEqual(vi.build_match("a b", "or"), '"a" OR "b"')
@@ -278,6 +304,28 @@ class SbSearchTest(IndexFixture):
         code = ("import sys; sys.path.insert(0, %r); import sb; assert 'vault_index' not in sys.modules; "
                 "assert 'sqlite3' not in sys.modules" % str(HERE))
         self.assertEqual(subprocess.run([sys.executable, "-c", code]).returncode, 0)
+
+    def test_one_hop_neighbors_surface_in_json_and_tsv(self):
+        self.note("Hub Note", title="Hub Note", type_="pattern", body="Termo unico alfa.\nVer [[Vizinha Ativa]] e [[Vizinha Arquivada]].\n")
+        self.note("Vizinha Ativa", title="Vizinha Ativa", type_="trap", confidence="high", body="Conteudo sem o termo.\n")
+        self.note("Vizinha Secunda", title="Vizinha Secunda", type_="decision", confidence="medium", body="Outra nota sem o termo.\n")
+        arch = self.note("Vizinha Arquivada", title="Vizinha Arquivada", type_="concept", body="Nota arquivada.\n")
+        arch.write_text(arch.read_text(encoding="utf-8").replace("created: 2026-10-01\n", "created: 2026-10-01\nstatus: archived\n"), encoding="utf-8")
+        vi.build_index(self.vault)
+        with sqlite3.connect(self.db) as conn:
+            conn.execute(
+                "INSERT INTO note_edges(source_path, target_path, weight, coactivations, is_explicit, last_traversed, created_at) "
+                "VALUES (?, ?, 0.80, 3, 0, 1, 1)",
+                ("20_Permanent_Notes/Hub Note.md", "20_Permanent_Notes/Vizinha Secunda.md"),
+            )
+            conn.commit()
+        hits = json.loads(self.sb("--json", "-k", "3", "alfa").stdout)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual([n["title"] for n in hits[0]["neighbors"]], ["Vizinha Secunda", "Vizinha Ativa"])
+        tsv = self.sb("-k", "3", "alfa").stdout
+        self.assertIn("# 1-hop\t0.800\t20_Permanent_Notes/Vizinha Secunda.md\tVizinha Secunda\tmedium\tvia 20_Permanent_Notes/Hub Note.md", tsv)
+        self.assertIn("# 1-hop\t0.500\t20_Permanent_Notes/Vizinha Ativa.md\tVizinha Ativa\thigh\tvia 20_Permanent_Notes/Hub Note.md", tsv)
+        self.assertNotIn("Vizinha Arquivada", tsv)
 
 
 if __name__ == "__main__":
