@@ -10,7 +10,7 @@
 #     DISABLED in the state dir also turns it off, without a restart;
 #   - always exits 0 and never blocks the prompt; silent on missing jq/vault/ranker, bad JSON,
 #     slash commands, the vault itself as cwd, too few useful terms, or low coverage;
-#   - ranking is delegated to vault_rank.sh (capped at SECOND_BRAIN_RANK_TIMEOUT, default 0.6 s;
+#   - ranking is delegated to vault_rank.sh (capped at SECOND_BRAIN_RANK_TIMEOUT, default 1.0 s;
 #     a timeout is logged as `timeout: true`, never as "no match"; only the first 2000 chars of
 #     the prompt are ranked) (the script the golden set measures);
 #   - one `.seen` file per session dedupes notes already shown (L0 writes to it too);
@@ -29,7 +29,7 @@ PROMPT_LOG_CHARS=300
 PROMPT_RANK_CHARS=2000
 MAX_INPUT_BYTES=262144
 SEEN_MAX_AGE_DAYS=7
-DEFAULT_RANK_TIMEOUT=0.6
+DEFAULT_RANK_TIMEOUT=1.0
 DEFAULT_SHADOW_MAX_BYTES=5000000
 DEFAULT_SHADOW_KEEP_LINES=2000
 

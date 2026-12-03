@@ -14,10 +14,12 @@ temporary file and renamed into place, so a reader never sees a half-built datab
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import os
 import re
 import sqlite3
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -33,11 +35,34 @@ CREATE VIRTUAL TABLE IF NOT EXISTS notes_fts USING fts5(
     summary,
     content,
     confidence UNINDEXED,
+    status UNINDEXED,
     tokenize='unicode61'
 )
 """
-# bm25() weights, one per column in declaration order (path, title, type, tags, summary, content, confidence).
-BM25_WEIGHTS = (0.0, 10.0, 1.0, 5.0, 3.0, 1.0, 0.0)
+NOTE_EDGES_SCHEMA = """
+CREATE TABLE IF NOT EXISTS note_edges (
+    source_path     TEXT NOT NULL,
+    target_path     TEXT NOT NULL,
+    weight          REAL NOT NULL DEFAULT 0.20 CHECK(weight >= 0.0 AND weight <= 1.0),
+    coactivations   INTEGER NOT NULL DEFAULT 1,
+    is_explicit     INTEGER NOT NULL DEFAULT 0,
+    last_traversed  INTEGER NOT NULL,
+    created_at      INTEGER NOT NULL,
+    PRIMARY KEY (source_path, target_path)
+) WITHOUT ROWID;
+
+CREATE INDEX IF NOT EXISTS idx_edges_source_w ON note_edges (source_path, weight DESC);
+CREATE INDEX IF NOT EXISTS idx_edges_target_w ON note_edges (target_path, weight DESC);
+CREATE INDEX IF NOT EXISTS idx_edges_crystallize ON note_edges (is_explicit, weight DESC, coactivations DESC);
+
+CREATE TABLE IF NOT EXISTS edge_sessions (
+    session_id      TEXT PRIMARY KEY,
+    last_mtime      INTEGER NOT NULL,
+    note_count      INTEGER NOT NULL DEFAULT 0
+) WITHOUT ROWID;
+"""
+# bm25() weights, one per column in declaration order (path, title, type, tags, summary, content, confidence, status).
+BM25_WEIGHTS = (0.0, 10.0, 1.0, 5.0, 3.0, 1.0, 0.0, 0.0)
 TERM = re.compile(r"\w+", re.UNICODE)
 OPERATORS = {"AND", "OR"}
 STOPWORDS = frozenset(
@@ -116,12 +141,69 @@ def _connect_new(path: Path) -> sqlite3.Connection:
     return conn
 
 
+def _resolve_wikilink(target: str, link_index) -> str | None:
+    key = target.strip().casefold()
+    if key.endswith(".md"):
+        key = key[:-3]
+    if not key:
+        return None
+    stem = key.rsplit("/", 1)[-1]
+    if "/" not in key and stem in link_index.stems:
+        cands = link_index.stems[stem]
+        if len(cands) == 1:
+            return cands[0]
+    if key in link_index.paths:
+        for cands in link_index.stems.values():
+            for p in cands:
+                if p[:-3].casefold() == key:
+                    return p
+    if "/" in key:
+        matches = [
+            p for cands in link_index.stems.values() for p in cands
+            if p[:-3].casefold().endswith("/" + key)
+        ]
+        if len(matches) == 1:
+            return matches[0]
+    return None
+
+
+def _preserve_graph_tables(old_db: Path, conn: sqlite3.Connection, surviving_paths: set[str]) -> dict[tuple[str, str], tuple[float, int, int, int, int]]:
+    existing_edges: dict[tuple[str, str], tuple[float, int, int, int, int]] = {}
+    if not old_db.is_file():
+        return existing_edges
+    try:
+        old = sqlite3.connect(f"file:{old_db}?mode=ro", uri=True)
+    except sqlite3.Error:
+        return existing_edges
+    try:
+        tables = {r[0] for r in old.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        if "note_edges" in tables:
+            for src, dst, weight, coact, is_exp, last_t, created in old.execute(
+                "SELECT source_path, target_path, weight, coactivations, is_explicit, last_traversed, created_at FROM note_edges"
+            ):
+                if src in surviving_paths and dst in surviving_paths:
+                    existing_edges[(src, dst)] = (float(weight), int(coact), int(is_exp), int(last_t), int(created))
+        if "edge_sessions" in tables:
+            for sid, mtime, ncount in old.execute("SELECT session_id, last_mtime, note_count FROM edge_sessions"):
+                conn.execute(
+                    "INSERT OR REPLACE INTO edge_sessions(session_id, last_mtime, note_count) VALUES (?,?,?)",
+                    (sid, int(mtime), int(ncount)),
+                )
+    except sqlite3.Error:
+        pass
+    finally:
+        old.close()
+    return existing_edges
+
+
 def build_index(vault_root: Path, db_path: Path | None = None) -> int:
     """Rebuild the FTS5 index from the vault notes; returns the number of notes indexed.
 
     Written to `<db>.tmp` and renamed over `db_path`, so the old index stays usable until the new one is whole.
+    Preserves `note_edges` and `edge_sessions` for surviving notes and refreshes explicit `[[wikilinks]]`.
     """
     import generate_manifests as gm
+    import sb
 
     vault_root = Path(vault_root)
     db_path = Path(db_path) if db_path else default_db_path(vault_root)
@@ -129,9 +211,13 @@ def build_index(vault_root: Path, db_path: Path | None = None) -> int:
     tmp = db_path.with_name(db_path.name + ".tmp")
     tmp.unlink(missing_ok=True)
     count = 0
+    now_ts = int(time.time())
+    surviving_paths: set[str] = set()
+    note_bodies: list[tuple[str, str]] = []
     conn = _connect_new(tmp)
     try:
         conn.execute(SCHEMA)
+        conn.executescript(NOTE_EDGES_SCHEMA)
         for path, rel in gm.iter_notes(vault_root):
             if rel.parts and rel.parts[0] == gm.INBOX_DIR_NAME:
                 continue
@@ -141,20 +227,57 @@ def build_index(vault_root: Path, db_path: Path | None = None) -> int:
                 data, _, body = gm.frontmatter.read_note(path)
             except OSError:
                 continue
+            rel_posix = rel.as_posix()
+            surviving_paths.add(rel_posix)
+            note_bodies.append((rel_posix, body))
             note_type = str(data.get("type") or "unclassified").strip() or "unclassified"
+            status = str(data.get("status") or "active").strip().lower() or "active"
             conn.execute(
-                "INSERT INTO notes_fts(path, title, type, tags, summary, content, confidence) VALUES (?,?,?,?,?,?,?)",
+                "INSERT INTO notes_fts(path, title, type, tags, summary, content, confidence, status) VALUES (?,?,?,?,?,?,?,?)",
                 (
-                    rel.as_posix(),
+                    rel_posix,
                     gm.clean_title(data.get("title"), path.stem),
                     note_type,
                     gm.as_list_str(data.get("tags")),
                     gm.extract_summary(body),
                     body,
                     str(data.get("confidence") or ""),
+                    status,
                 ),
             )
             count += 1
+
+        existing_edges = _preserve_graph_tables(db_path, conn, surviving_paths)
+        link_index = sb.build_index(vault_root)
+        explicit_pairs: set[tuple[str, str]] = set()
+        for src_rel, body in note_bodies:
+            for match in gm.WIKILINK.finditer(sb.strip_code(body)):
+                if "\n" in match.group(1):
+                    continue
+                target = sb.clean_link_target(match.group(1))
+                if not target:
+                    continue
+                dst_rel = _resolve_wikilink(target, link_index)
+                if dst_rel and dst_rel != src_rel and dst_rel in surviving_paths:
+                    explicit_pairs.add((src_rel, dst_rel))
+
+        merged_edges: dict[tuple[str, str], tuple[float, int, int, int, int]] = {}
+        for pair, row in existing_edges.items():
+            weight, coact, is_exp, last_t, created = row
+            if pair in explicit_pairs:
+                merged_edges[pair] = (max(weight, 0.50), coact, 1, now_ts, created)
+            elif is_exp == 0:
+                merged_edges[pair] = row
+        for pair in explicit_pairs:
+            if pair not in merged_edges:
+                merged_edges[pair] = (0.50, 1, 1, now_ts, now_ts)
+
+        conn.executemany(
+            "INSERT INTO note_edges(source_path, target_path, weight, coactivations, is_explicit, last_traversed, created_at) "
+            "VALUES (?,?,?,?,?,?,?)",
+            [(s, d, w, c, e, lt, cr) for (s, d), (w, c, e, lt, cr) in merged_edges.items()],
+        )
+
         conn.execute("INSERT INTO notes_fts(notes_fts) VALUES ('optimize')")
         conn.commit()
         conn.close()
@@ -166,11 +289,12 @@ def build_index(vault_root: Path, db_path: Path | None = None) -> int:
     return count
 
 
-def _run_query(conn: sqlite3.Connection, match: str, limit: int) -> list[sqlite3.Row]:
+def _run_query(conn: sqlite3.Connection, match: str, limit: int, *, include_inactive: bool = False) -> list[sqlite3.Row]:
     weights = ", ".join(str(w) for w in BM25_WEIGHTS)
+    status_clause = "" if include_inactive else "AND status NOT IN ('archived', 'superseded') "
     sql = (
-        f"SELECT path, title, type, tags, summary, content, confidence, bm25(notes_fts, {weights}) AS rank "
-        "FROM notes_fts WHERE notes_fts MATCH ? ORDER BY rank, path LIMIT ?"
+        f"SELECT path, title, type, tags, summary, content, confidence, status, bm25(notes_fts, {weights}) AS rank "
+        f"FROM notes_fts WHERE notes_fts MATCH ? {status_clause}ORDER BY rank, path LIMIT ?"
     )
     try:
         return conn.execute(sql, (match, limit)).fetchall()
@@ -180,7 +304,7 @@ def _run_query(conn: sqlite3.Connection, match: str, limit: int) -> list[sqlite3
         raise
 
 
-def search_fts(query: str, db_path: Path, limit: int = 10) -> list[dict]:
+def search_fts(query: str, db_path: Path, limit: int = 10, *, include_inactive: bool = False) -> list[dict]:
     """Best-first hits: {path, title, type, summary, coverage, confidence, score, terms}.
 
     All terms must match (AND); when nothing does, any term (OR) is tried and `coverage` tells how many did (terms found anywhere in the note).
@@ -195,9 +319,9 @@ def search_fts(query: str, db_path: Path, limit: int = 10) -> list[dict]:
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
-        rows = _run_query(conn, build_match(query, "and"), limit)
+        rows = _run_query(conn, build_match(query, "and"), limit, include_inactive=include_inactive)
         if not rows:
-            rows = _run_query(conn, build_match(query, "or"), limit)
+            rows = _run_query(conn, build_match(query, "or"), limit, include_inactive=include_inactive)
     finally:
         conn.close()
     hits = []

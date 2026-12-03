@@ -62,9 +62,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_manifests  # noqa: E402
-from lib import frontmatter, secret_scan  # noqa: E402
+from lib import frontmatter, log_rotate, secret_scan  # noqa: E402
 
-VERDICTS = ("save", "improve-then-save", "absorb", "drop")
+VERDICTS = ("save", "improve-then-save", "absorb", "supersede", "drop")
 SECTION_TYPES = {"trap", "pattern"}
 NEGATIVE_SECTION = re.compile(r"(?im)^#{2,6}\s+.*(?:n[ãa]o funcionou|did(?: not|n't) work)")
 
@@ -130,11 +130,8 @@ def log_event(event: dict) -> None:
     """Append one JSON line to the local sync log; never lets logging break the sync."""
     try:
         directory = state_dir()
-        directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         entry = {"ts": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **event}
-        target = directory / "sync.jsonl"
-        with open(os.open(target, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), "a", encoding="utf-8") as handle:
-            handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        log_rotate.append_jsonl(directory / "sync.jsonl", json.dumps(entry, ensure_ascii=False))
     except (OSError, ValueError):
         pass
 
@@ -205,7 +202,9 @@ def existing_candidates(
     return found[:3]
 
 
-def check_new_note(vault_root: Path, note: str, new_because: str | None) -> tuple[str, str] | None:
+def check_new_note(
+    vault_root: Path, note: str, new_because: str | None, *, exclude_paths: set[str] | None = None
+) -> tuple[str, str] | None:
     """Return (outcome, message) when a NEW note breaks the F2 rules, else None."""
     data, _, _ = frontmatter.read_note(vault_root / note)
     if clean_value(data.get("confidence")) != "low":
@@ -215,7 +214,8 @@ def check_new_note(vault_root: Path, note: str, new_because: str | None) -> tupl
         )
     if new_because:
         return None
-    candidates = existing_candidates(vault_root, note)
+    excluded = exclude_paths or set()
+    candidates = [c for c in existing_candidates(vault_root, note) if c[0] not in excluded]
     if not candidates:
         return None
     listing = "\n  ".join(f"{path}  (coverage {cov:.2f})" for path, _, cov in candidates)
@@ -247,6 +247,33 @@ def seen_count(data: dict) -> int:
     return len({item.strip() for item in items if item.strip()})
 
 
+def telemetry_reads(directory: Path, note: str) -> int:
+    """Count distinct sessions in state_dir whose .opened or .used records a read of `note`."""
+    sessions: set[str] = set()
+    if not directory.is_dir():
+        return 0
+    for path in directory.iterdir():
+        if not path.is_file():
+            continue
+        if path.name.endswith(".opened"):
+            sid = path.name[:-7]
+            try:
+                lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            except OSError:
+                continue
+            if any(line.strip() == note for line in lines):
+                sessions.add(sid)
+        elif path.name.endswith(".used"):
+            sid = path.name[:-5]
+            try:
+                lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            except OSError:
+                continue
+            if any(line.strip() == f"read\t{note}" for line in lines):
+                sessions.add(sid)
+    return len(sessions)
+
+
 def check_promotion(vault_root: Path, note: str) -> str | None:
     """Return an error message when an UPDATED note raises `confidence` without evidence."""
     new, _, _ = frontmatter.read_note(vault_root / note)
@@ -259,12 +286,14 @@ def check_promotion(vault_root: Path, note: str) -> str | None:
     cites_test = verified_changed and any(w in clean_value(new.get("verified")) for w in ("test", "teste"))
     if after == CONFIDENCE_RANK["medium"] and verified_changed:
         return None
-    if after == CONFIDENCE_RANK["high"] and (seen_count(new) >= 2 or cites_test):
+    if after == CONFIDENCE_RANK["high"] and (
+        seen_count(new) >= 2 or cites_test or telemetry_reads(state_dir(), note) >= 2
+    ):
         return None
     need = (
         "update `verified: <hoje> via <como foi reproduzido ou documentado>`"
         if after == CONFIDENCE_RANK["medium"]
-        else "list 2+ projects in `seen_in`, or update `verified:` citing a test"
+        else "list 2+ projects in `seen_in`, cite a test in `verified:`, or have 2+ session reads in telemetry"
     )
     return (
         f"{note} raises confidence to {clean_value(new.get('confidence'))} without evidence; {need}, "
@@ -307,7 +336,27 @@ def is_manifest(path: str) -> bool:
     return path.startswith(MANIFEST_DIR_NAME + "/")
 
 
-def check_verdict(args: argparse.Namespace, event: dict) -> str | None:
+def _normalize_supersedes(value) -> list[str]:
+    items = value if isinstance(value, list) else [value]
+    cleaned = []
+    for item in items:
+        text = str(item).strip().strip("\"'").strip("[]").split("|", 1)[0].strip()
+        if text:
+            cleaned.append(text)
+    return cleaned
+
+
+def _superseded_notes(vault_root: Path, updated: list[str]) -> list[str]:
+    superseded: list[str] = []
+    for note in updated:
+        new_data, _, _ = frontmatter.read_note(vault_root / note)
+        old_data = head_frontmatter(vault_root, note)
+        if clean_value(new_data.get("status")) == "superseded" and clean_value(old_data.get("status")) != "superseded":
+            superseded.append(note)
+    return superseded
+
+
+def check_verdict(args: argparse.Namespace, event: dict, vault_root: Path | None = None) -> str | None:
     """Record the verdict and refuse one that contradicts what this call does (the git facts decide)."""
     created, updated = event["created"], event["updated"]
     if args.verdict is None:
@@ -320,6 +369,34 @@ def check_verdict(args: argparse.Namespace, event: dict) -> str | None:
         return f"verdict '{args.verdict}' needs a new note, but this call creates none (use 'absorb' to update an existing note)"
     if args.verdict == "absorb" and created:
         return "verdict 'absorb' means updating existing notes, but this call creates: " + ", ".join(created)
+    if args.verdict == "supersede":
+        if vault_root is None:
+            return "verdict 'supersede' requires vault_root"
+        superseded = _superseded_notes(vault_root, updated)
+        if not superseded:
+            return "verdict 'supersede' requires at least one updated note transitioning `status` to `superseded`"
+        sup_keys: set[str] = set()
+        for rel in superseded:
+            p = Path(rel)
+            sup_keys.add(p.stem.casefold())
+            sup_keys.add(p.with_suffix("").as_posix().casefold())
+            sup_keys.add(rel.casefold())
+        has_link = False
+        for note in created + updated:
+            data, _, _ = frontmatter.read_note(vault_root / note)
+            for target in _normalize_supersedes(data.get("supersedes", [])):
+                t_key = target.casefold()
+                if t_key.endswith(".md"):
+                    t_key_no_md = t_key[:-3]
+                else:
+                    t_key_no_md = t_key
+                if t_key in sup_keys or t_key_no_md in sup_keys:
+                    has_link = True
+                    break
+            if has_link:
+                break
+        if not has_link:
+            return "verdict 'supersede' requires a created or updated note declaring `supersedes` targeting the superseded note"
     return None
 
 
@@ -382,17 +459,18 @@ def sync(args: argparse.Namespace, vault_root: Path) -> tuple[int, dict]:
     event["updated"] = sorted(n for n in args.note if n in changed and n not in event["created"])
     if args.new_because:
         event["new_because"] = args.new_because
-    problem = check_verdict(args, event)
+    problem = check_verdict(args, event, vault_root)
     if problem:
         event["outcome"] = "refused-verdict"
         return fail(problem), event
+    superseded_set = set(_superseded_notes(vault_root, event["updated"])) if args.verdict == "supersede" else set()
     for note in event["created"] + event["updated"]:
         problem = check_secrets(vault_root, note)
         if problem:
             event["outcome"] = "refused-secret"
             return fail(problem), event
     for note in event["created"]:
-        problem = check_new_note(vault_root, note, args.new_because)
+        problem = check_new_note(vault_root, note, args.new_because, exclude_paths=superseded_set)
         if problem:
             event["outcome"], message = problem
             return fail(message), event

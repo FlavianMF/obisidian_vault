@@ -292,6 +292,58 @@ def last_sync(state_dir: Path) -> str:
         return "none"
 
 
+def last_maintenance(state_dir: Path) -> str:
+    log = state_dir / "maintenance.jsonl"
+    try:
+        last = log.read_text(encoding="utf-8").strip().splitlines()[-1]
+        entry = json.loads(last)
+        return f"{entry.get('ts', '?')} {entry.get('stage', '?')} {entry.get('outcome', '?')}".strip()
+    except (OSError, IndexError, ValueError):
+        return "none"
+
+
+def status_alerts(state_dir: Path) -> list[str]:
+    """Return active alert tags for sync, power restore, circuit breaker, or TypeSafe budget."""
+    import time
+
+    alerts: list[str] = []
+    try:
+        last_sync_raw = (state_dir / "sync.jsonl").read_text(encoding="utf-8").strip().splitlines()[-1]
+        sync_ev = json.loads(last_sync_raw)
+        if sync_ev.get("outcome") in ("push-failed", "refused-dirty"):
+            alerts.append(str(sync_ev["outcome"]))
+    except (OSError, IndexError, ValueError):
+        pass
+
+    try:
+        last_m_raw = (state_dir / "maintenance.jsonl").read_text(encoding="utf-8").strip().splitlines()[-1]
+        m_ev = json.loads(last_m_raw)
+        if m_ev.get("power_restore_ok") is False or m_ev.get("outcome") == "power-restore-failed":
+            alerts.append("power-restore-failed")
+        elif m_ev.get("outcome") in ("aborted-errors", "sync-failed", "partial-error"):
+            alerts.append(f"maintenance:{m_ev['outcome']}")
+    except (OSError, IndexError, ValueError):
+        pass
+
+    try:
+        circ = json.loads((state_dir / "jev_circuit.json").read_text(encoding="utf-8"))
+        if float(circ.get("open_until") or 0.0) > time.time():
+            alerts.append("circuit-open")
+    except (OSError, ValueError):
+        pass
+
+    try:
+        bud = json.loads((state_dir / "jev_budget.json").read_text(encoding="utf-8"))
+        cap = float(bud.get("cap_usd") or 0.0)
+        spent = float(bud.get("spent_usd") or 0.0)
+        if cap > 0 and (spent / cap) >= 0.80:
+            alerts.append(f"typesafe-budget-{int((spent / cap) * 100)}pct")
+    except (OSError, ValueError):
+        pass
+
+    return alerts
+
+
 def run_status(vault: Path, state_dir: Path, env) -> str:
     import candidates
     import generate_manifests as gm
@@ -304,6 +356,7 @@ def run_status(vault: Path, state_dir: Path, env) -> str:
         total += 1
     by_type = ", ".join(f"{t} {n}" for t, n in sorted(counts.items()))
     drift = "ok" if gm.check_manifests(vault) else "DRIFT (run generate_manifests.py)"
+    alerts = status_alerts(state_dir)
     lines = [
         f"vault: {vault}",
         f"notes: {total} ({by_type})",
@@ -313,8 +366,11 @@ def run_status(vault: Path, state_dir: Path, env) -> str:
         f"SECOND_BRAIN_PROMPT_HINT={env.get('SECOND_BRAIN_PROMPT_HINT', 'unset')} "
         f"kill-switch={'ON' if (state_dir / 'DISABLED').exists() else 'off'}",
         f"last sync: {last_sync(state_dir)}",
+        f"last maintenance: {last_maintenance(state_dir)}",
         f"candidates: {candidates.summary_line(state_dir)}",
     ]
+    if alerts:
+        lines.append(f"alerts: {', '.join(alerts)}")
     return "\n".join(lines) + "\n"
 
 
@@ -799,7 +855,10 @@ def run_projects(args, vault: Path) -> int:
 
 # Subcommands whose parser needs a heavy module (choices, defaults) are built only when they are the one running.
 # Any other known subcommand builds none of them; `sb`, `sb --help` and an unknown name build all.
-KNOWN_COMMANDS = {"status", "doctor", "search", "candidate", "observe", "patch", "task", "usage", "ctx", "review", "projects"}
+KNOWN_COMMANDS = {
+    "status", "doctor", "search", "candidate", "observe", "patch", "task", "usage", "ctx",
+    "review", "projects", "consolidate", "garden",
+}
 
 
 def build_parser(command: str | None = None) -> argparse.ArgumentParser:
@@ -992,6 +1051,19 @@ def build_parser(command: str | None = None) -> argparse.ArgumentParser:
     p_boot.add_argument("--all", action="store_true", help="bootstrap all projects in manifest")
     p_boot.add_argument("--apply", action="store_true", help="execute bootstrap actions (dry-run without it)")
 
+    p_cons = sub.add_parser("consolidate", parents=[common], help="autonomous candidate consolidation (dry-run by default)")
+    p_cons.add_argument("--limit", type=int, default=25)
+    p_cons.add_argument("--apply", action="store_true")
+    p_cons.add_argument("--unattended", action="store_true")
+    p_cons.add_argument("--profile", default=os.environ.get("SB_TRIAGE_PROFILE", "coder7b"))
+
+    p_gard = sub.add_parser("garden", parents=[common], help="scheduled vault gardener (dry-run by default)")
+    p_gard.add_argument("--limit", type=int, default=20)
+    p_gard.add_argument("--apply", action="store_true")
+    p_gard.add_argument("--unattended", action="store_true")
+    p_gard.add_argument("--profile", default=os.environ.get("SB_TRIAGE_PROFILE", "coder7b"))
+    p_gard.add_argument("--stale-days", type=int, default=180)
+
     sub.add_parser("sync", add_help=False, help="vault_sync.py with the vault preset (sb sync --help)")
     return parser
 
@@ -1025,6 +1097,17 @@ def main(argv: list[str] | None = None) -> int:
         return run_search(vault, " ".join(args.query), args.k, args.json, args.reindex)
     if args.command == "projects":
         return run_projects(args, vault)
+    if args.command == "consolidate":
+        import consolidate
+        return consolidate.consolidate(
+            vault, state_dir, limit=args.limit, apply=args.apply, profile=args.profile, unattended=args.unattended
+        )
+    if args.command == "garden":
+        import garden
+        return garden.garden(
+            vault, state_dir, limit=args.limit, apply=args.apply, profile=args.profile,
+            unattended=args.unattended, stale_days=args.stale_days,
+        )
     issues = run_doctor(vault, args.stale_days, args.today or dt.date.today())
     if args.json:
         json.dump([i._asdict() for i in issues], sys.stdout, ensure_ascii=False, indent=2)

@@ -41,10 +41,9 @@ Além dos padrões técnicos, você deve operar utilizando estas "Skills":
 1. **Git Flow Autônomo**: Siga a [[Skill - Fluxo de Trabalho de Feature Branch]]. Crie branches para novas tarefas e faça commits incrementais.
 2. **Sincronização de Conhecimento**: Siga a [[Skill - Sincronização de Conhecimento Recursiva]]. Duas cadências, não uma:
     - **Ao terminar cada tarefa**, varra a documentação do projeto atrás do que a sua mudança acabou de tornar **falso** (`grep` pelos marcadores `pendente|não implementado|ainda não|falta|TODO|planejado`, mais os nomes próprios do que mudou, mais contagens e versões) e corrija no mesmo ciclo. **Nota desatualizada é bug, não dívida** — ela mente com a autoridade de um documento, e por isso é pior que nota nenhuma. Uma tarefa não está concluída enquanto a documentação que descreve o que você mexeu não voltar a ser verdadeira.
-    - **Ao final da sessão**, destile o novo para o Vault Global e propague lá a mesma invalidação. Não encerre a sessão sem as duas coisas.
+    - **Ao final da sessão**, enfileire padrões, decisões ou armadilhas reutilizáveis com `sb candidate add --body-file -` (sem editar `20_Permanent_Notes/` diretamente e sem rodar `sb sync`). A consolidação (`sb consolidate`) e a manutenção (`sb garden`) rodam de forma autônoma via `vault_sync.py`.
 
     Detalhe completo em [[Documentação Desatualizada é Bug, Não Dívida]]; o lado da leitura (reverificar antes de usar nota como base de decisão) em [[Notas de Análise Envelhecem em Dias - Reverificar no Código Antes de Apresentar]].
-    - **Triagem de Candidatos da Fila**: use o comando `/review-web` (ou `/sb-review`) para iniciar a interface web local FastAPI (`sb review web`) para aprovação/rejeição ágil no navegador.
 3. **Pesquisa Acadêmica**: Para temas teóricos ou inovações, siga a [[Skill - Pesquisa Acadêmica Rigorosa]]. Utilize Google Scholar, arXiv e NTRS para garantir o estado-da-arte antes de propor arquiteturas.
 4. **Ingestão de Literatura**: Sempre que citar um artigo, siga a [[Skill - Ingestão de Notas de Literatura]]. Crie a nota `[[Sobrenome Ano]]` com citação completa e **link de acesso direto** (DOI/URL).
 
@@ -54,4 +53,4 @@ Além dos padrões técnicos, você deve operar utilizando estas "Skills":
 3. **Traceability**: Sempre verifique o [[PRD]] e as RFCs do projeto atual para garantir que o código atenda aos requisitos originais e não contrarie decisão já registrada.
 
 ---
-*Nota para o Agente: Se você encontrar um novo padrão útil no projeto atual, destile-o e adicione uma nova nota em `20_Permanent_Notes/` seguindo o template padrão.*
+*Nota para o Agente: Se você encontrar um novo padrão útil no projeto atual, enfileire com `sb candidate add --body-file -` em vez de editar `20_Permanent_Notes/` diretamente.*
